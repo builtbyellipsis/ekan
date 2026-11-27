@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.venv-cad/
+__pycache__/
+*.blend1

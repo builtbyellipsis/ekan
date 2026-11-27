@@ -15,3 +15,211 @@ body {
 canvas {
   display: block;
 }
+
+body.has-inspector {
+  --inspector-width: clamp(17rem, 25vw, 21rem);
+  --panel: #181e25;
+  --border: #38434e;
+  --text: #eef2f5;
+  --muted: #a9b8c6;
+  --accent: #a7dfc4;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.has-inspector #ekan-stage {
+  width: calc(100% - var(--inspector-width));
+}
+
+.ekan-inspector {
+  position: fixed;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: var(--inspector-width);
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  overflow: auto;
+  font: 0.875rem/1.45 system-ui, sans-serif;
+}
+
+.inspector-heading, .inspector-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.inspector-heading h1 {
+  font-size: 1.35rem;
+  letter-spacing: 0.07em;
+}
+
+.ekan-inspector fieldset {
+  min-width: 0;
+  padding: 0.65rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+}
+
+.ekan-inspector legend {
+  padding: 0 0.35rem;
+  color: var(--muted);
+}
+
+.ekan-inspector button, .ekan-inspector select {
+  min-height: 2.15rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #222b35;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ekan-inspector button:focus-visible, .ekan-inspector select:focus-visible,
+.ekan-inspector input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.inspector-explode {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.inspector-explode input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.inspector-explode output {
+  min-width: 2.6rem;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ekan-inspector .inspector-mode {
+  background: var(--accent);
+  color: #12231b;
+  font-weight: 650;
+}
+
+.inspector-parts {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 4rem;
+  overflow: auto;
+  padding: 0.2rem;
+  margin-inline: -0.2rem;
+}
+
+.inspector-parts button {
+  text-align: left;
+  min-height: 2.25rem;
+  overflow-wrap: anywhere;
+}
+
+.inspector-parts button:hover, .inspector-parts button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.inspector-parts button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #253b34;
+}
+
+.inspector-detail {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.inspector-detail strong { color: var(--text); }
+.inspector-detail p { margin: 0.25rem 0; }
+.inspector-detail small { font-size: 0.75rem; }
+.inspector-focus { display: block; margin-top: 0.5rem; }
+
+.ekan-label {
+  --label-accent: #a7dfc4;
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #182820;
+  border-radius: 50%;
+  background: var(--label-accent);
+  box-shadow: 0 0 0 2px var(--label-accent);
+}
+
+.ekan-label::before {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 1px;
+  top: 2px;
+  left: 6px;
+  background: var(--label-accent);
+  transform: rotate(-29deg);
+  transform-origin: left;
+}
+
+.ekan-label span {
+  position: absolute;
+  left: 25px;
+  bottom: 8px;
+  width: max-content;
+  max-width: min(12rem, 37vw);
+  padding: 0.28rem 0.48rem;
+  border: 1px solid var(--label-accent);
+  border-radius: 0.35rem;
+  background: #172620;
+  color: #eef2f5;
+  font: 600 0.75rem/1.35 system-ui, sans-serif;
+}
+
+.ekan-label.label-left::before {
+  left: auto;
+  right: 6px;
+  transform-origin: right;
+  transform: rotate(29deg);
+}
+
+.ekan-label.label-left span { left: auto; right: 25px; }
+.ekan-label.label-below::before { transform: rotate(29deg); }
+.ekan-label.label-below.label-left::before { transform: rotate(-29deg); }
+.ekan-label.label-below span { bottom: auto; top: 8px; }
+
+@media (max-width: 700px) {
+  .has-inspector #ekan-stage {
+    width: 100%;
+    height: 55dvh;
+  }
+
+  .ekan-inspector {
+    inset: 55dvh 0 0;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+    gap: 0.6rem;
+  }
+
+  .inspector-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .inspector-detail { order: -1; }
+  .inspector-heading { order: -3; }
+  .ekan-inspector fieldset { order: -2; }
+}

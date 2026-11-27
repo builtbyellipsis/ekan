@@ -1,0 +1,130 @@
+{
+  "status": "PROPOSED — NOT ENGINEERING RELEASE",
+  "netlistSha256": "f6374b41c542ee2ba85e9506b23e30ffd2423b709473adaef45094be68616786",
+  "checks": [
+    {
+      "name": "Unique component and net identifiers",
+      "result": "pass"
+    },
+    {
+      "name": "Every logical endpoint exists, and each terminal belongs to one net",
+      "result": "pass"
+    },
+    {
+      "name": "Every declared terminal is connected",
+      "result": "pass"
+    },
+    {
+      "name": "No logical voltage mismatch on declared rails",
+      "result": "pass"
+    },
+    {
+      "name": "No electrical conductor between foot strap and cane",
+      "result": "pass"
+    },
+    {
+      "name": "Pi UART crosses TX/RX at 3.3V",
+      "result": "pass"
+    },
+    {
+      "name": "Requested cane and foot I2C assignments",
+      "result": "pass"
+    },
+    {
+      "name": "Actuators use gate resistors, pull-downs and MOSFET returns",
+      "result": "pass"
+    },
+    {
+      "name": "Every electrical component has exactly one assembly root",
+      "result": "pass"
+    },
+    {
+      "name": "Route endpoints match netlist and route coordinates",
+      "result": "pass"
+    },
+    {
+      "name": "All six feature flows reference existing physical assemblies",
+      "result": "pass"
+    },
+    {
+      "name": "Assembled coordinates and explosion offsets are finite",
+      "result": "pass"
+    },
+    {
+      "name": "GLB assembly metadata matches shared manifest",
+      "result": "pass"
+    },
+    {
+      "name": "Each routed physical branch has exactly one matching GLB mesh",
+      "result": "pass"
+    },
+    {
+      "name": "Pi UART and signal ground are located on the documented GPIO header",
+      "result": "pass"
+    }
+  ],
+  "counts": {
+    "components": 43,
+    "nets": 36,
+    "branches": 89,
+    "proposedRoutes": 46,
+    "blockedRoutes": 43,
+    "collisionCandidates": 1
+  },
+  "releaseBlockers": [
+    "The GOOUUU S3 module identity conflicts with its filename. Confirm both controller variants and header maps.",
+    "ToF breakout supply and pull-up compatibility unverified",
+    "Powerbank output, protection and simultaneous PD rating unknown",
+    "Laser optical class and module supply unknown; keep disabled",
+    "Camera Wide lens identity unverified",
+    "All new carrier PCBs require schematic/layout review and procurement",
+    "Illustrative cane source requires dimensioned mechanical reference",
+    "Thermal, load-bearing, clinical and firmware performance not validated"
+  ],
+  "unresolvedRoutes": [
+    "MAIN_PI_INPUT:pi_fuse.IN>bank.PI_5V",
+    "PI_REGULATED_5V:pi_fuse.OUT>pi.USB_C_5V",
+    "AUX_INPUT:aux_fuse.IN>bank.AUX_5V",
+    "CANE_5V:aux_fuse.OUT>s3.5V",
+    "CANE_5V:aux_fuse.OUT>buzzer.PLUS",
+    "SENSOR_3V3:sensor_reg.OUT>imu.VCC",
+    "SENSOR_3V3:sensor_reg.OUT>tof.VCC",
+    "CANE_SDA:pull_cane_sda.A>s3.GPIO8",
+    "CANE_SDA:pull_cane_sda.A>imu.SDA",
+    "CANE_SDA:pull_cane_sda.A>tof.SDA",
+    "CANE_SCL:pull_cane_scl.A>s3.GPIO9",
+    "CANE_SCL:pull_cane_scl.A>imu.SCL",
+    "CANE_SCL:pull_cane_scl.A>tof.SCL",
+    "TOF_IRQ:tof_irq_pull.A>tof.INT",
+    "TOF_IRQ:tof_irq_pull.A>s3.GPIO4",
+    "CANE_IMU_IRQ:imu.INT>s3.GPIO5",
+    "TOF_RESET_LOW:tof_reset_pull.A>tof.I2C_RST",
+    "TOF_LPN_ENABLE:tof_lpn_pull.A>tof.LPn",
+    "PI_TX_TO_S3_RX:pi.GPIO14_TX>s3.GPIO17",
+    "S3_TX_TO_PI_RX:pi.GPIO15_RX>s3.GPIO16",
+    "MANUAL_INPUT:manual.SIGNAL>s3.GPIO11",
+    "SOS_INPUT:sos.SIGNAL>s3.GPIO12",
+    "LASER_CONTROL:rg_laser.A>s3.GPIO6",
+    "BUZZER_CONTROL:rg_buzzer.A>s3.GPIO7",
+    "BUZZER_SWITCHED_RETURN:q_buzzer.D>buzzer.MINUS",
+    "MOTOR_CONTROL:rg_motor.A>s3.GPIO10",
+    "FOOT_3V3:strap_reg.OUT>c3.3V3",
+    "FOOT_3V3:strap_reg.OUT>foot_imu.VCC",
+    "FOOT_SDA:pull_foot_sda.A>c3.GPIO4",
+    "FOOT_SDA:pull_foot_sda.A>foot_imu.SDA",
+    "FOOT_SCL:pull_foot_scl.A>c3.GPIO5",
+    "FOOT_SCL:pull_foot_scl.A>foot_imu.SCL",
+    "FOOT_IMU_IRQ:c3.GPIO6>foot_imu.INT",
+    "CANE_GND:pi.GND>s3.GND",
+    "CANE_GND:pi.GND>imu.GND",
+    "CANE_GND:pi.GND>imu.AD0",
+    "CANE_GND:pi.GND>tof.GND",
+    "CANE_GND:pi.GND>bank.GND",
+    "FOOT_GND:battery.MINUS>foot_imu.GND",
+    "FOOT_GND:battery.MINUS>foot_imu.AD0",
+    "FOOT_GND:battery.MINUS>c3.GND",
+    "CAMERA_CSI:pi.CAM0>camera.CSI",
+    "LOCAL_STORAGE:sd.CONTACTS>pi.SD"
+  ],
+  "scope": "Passing checks establish logical consistency only, not verified pin identities, adequate power, collision-free routing, PCB correctness, firmware reliability or clinical efficacy."
+}

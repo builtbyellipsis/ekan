@@ -1,0 +1,2 @@
+# Optional accelerated converter for the 136 MB Pi STEP. Other assets use occt-import-js.
+cadquery-ocp==8.0.1.1.0

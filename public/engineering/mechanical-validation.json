@@ -1,0 +1,89 @@
+{
+  "sourceScaleMetersPerUnit": 0.22,
+  "scaleStatus": "Provisional calibration; no dimensioned original supplied",
+  "collisions": [
+    {
+      "a": "pi",
+      "b": "sd",
+      "overlapMm": [
+        11.0,
+        5.7501,
+        2.113
+      ],
+      "method": "AABB candidate, not mesh intersection proof"
+    }
+  ],
+  "envelopeChecks": [
+    {
+      "component": "pi",
+      "housing": "ai_shell",
+      "componentMm": [
+        57.630352675914764,
+        88.5000228881836,
+        18.97600293159485
+      ],
+      "innerEnvelopeMm": [
+        68.0,
+        103.0,
+        32.0
+      ],
+      "dimensionFit": true,
+      "note": "Envelope-only check; mounting, cable access and structural tests still required"
+    },
+    {
+      "component": "s3",
+      "housing": "control_shell",
+      "componentMm": [
+        28.00299972295761,
+        67.89004802703857,
+        13.51819932460785
+      ],
+      "innerEnvelopeMm": [
+        60.0,
+        126.0,
+        38.0
+      ],
+      "dimensionFit": true,
+      "note": "Envelope-only check; mounting, cable access and structural tests still required"
+    },
+    {
+      "component": "c3",
+      "housing": "strap_shell",
+      "componentMm": [
+        17.80320703983307,
+        23.99998903274536,
+        4.200000315904617
+      ],
+      "innerEnvelopeMm": [
+        58.0,
+        58.0,
+        28.0
+      ],
+      "dimensionFit": true,
+      "note": "Envelope-only check; mounting, cable access and structural tests still required"
+    },
+    {
+      "component": "battery",
+      "housing": "strap_shell",
+      "componentMm": [
+        40.000006556510925,
+        25.000005960464478,
+        5.000000353902578
+      ],
+      "innerEnvelopeMm": [
+        58.0,
+        58.0,
+        28.0
+      ],
+      "dimensionFit": true,
+      "note": "Envelope-only check; mounting, cable access and structural tests still required"
+    }
+  ],
+  "terminalPolicy": "Imported CAD has no verified pin-to-pad map. No arbitrary endpoint substitution.",
+  "limitations": [
+    "AABB tests may overreport interlocking geometry and do not establish clearance",
+    "Wires not collision-cleared; unmapped routes blocked",
+    "Lens variant and optical-axis calibration pending",
+    "No load-bearing analysis, thermal simulation or human-fit study"
+  ]
+}
