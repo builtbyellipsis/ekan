@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "installCommand": "npm --prefix apps/website/source ci",
+  "buildCommand": "npm --prefix apps/website/source run build",
+  "outputDirectory": "apps/website/source/dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [{"source":"/problem","destination":"/"}],
+  "headers": [
+    {"source":"/assets/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
+  ]
+}
