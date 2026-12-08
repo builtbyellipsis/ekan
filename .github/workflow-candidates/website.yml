@@ -1,0 +1,37 @@
+name: Website
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/website/source/package-lock.json
+      - run: npm run setup:web
+      - run: npm run build:web
+      - run: npm --prefix apps/website/source exec -- playwright install --with-deps chromium
+      - name: Test development and frozen production
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(node -e "console.log(require('./apps/website/source/node_modules/playwright').chromium.executablePath())")"
+          npm --prefix apps/website/source run preview -- --host 127.0.0.1 --port 5191 --strictPort &
+          dev_pid=$!
+          PORT=5192 node scripts/serve-snapshot.cjs &
+          snapshot_pid=$!
+          trap 'kill "$dev_pid" "$snapshot_pid" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:5191/
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:5192/problem
+          npm run test:web
+          npm run test:production -- http://127.0.0.1:5192 .artifacts/production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-browser-results
+          path: .artifacts/

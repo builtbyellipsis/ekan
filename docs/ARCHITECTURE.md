@@ -1,19 +1,13 @@
-# EKAN architecture
+# Architecture
 
-| Location | Responsibility |
+The proposed system comprises three independently powered devices. The Android phone uses its own camera, IMU, battery, and network connection. The cane uses a reused power bank and an ESP32-C3 for buttons and visual, auditory, and tactile cues. The footstrap uses its own ESP32-C3, an MPU6050 on I²C, and a protected LiPo with proposed charging and regulation.
+
+| Link | Proposed data |
 | --- | --- |
-| `apps/website/source` | Recovered React and Vite application, with its original lockfile. |
-| `apps/website/deployment` | Frozen static release with Vercel routing and all assets. |
-| `apps/engineering-viewer` | Vite and Three.js assemblies, circuit views and feature explanations. |
-| `hardware/cad` | Supplier geometry, Blender masters, CAD inventory, tessellation inputs and derived exports. |
-| `hardware/electronics` and `hardware/mechanical` | Scope, design references and outstanding qualification work. |
-| `packages/engineering-data` | Canonical GLB, netlist, assembly, routing, validation and pricing. |
-| `scripts` and `tests` | Generation, staging, snapshot verification and browser coverage. |
+| Footstrap → phone via BLE | Timestamped foot motion |
+| Phone ↔ cane via BLE | Cue commands, local events, and device status |
+| Phone → caregiver channel | Proposed alerts after a local user flow and delivery rules are implemented |
 
-OpenCascade tessellates supplier STEP input. Blender combines that geometry with the original cane GLB and designed hardware, emitting assembly and routing data. The Node compressor creates the Meshopt web export. Electrical validation checks the logical wiring and its consistency with the assembly and physical routing metadata.
+The phone and footstrap supply complementary motion data. Phone-side processing would combine these signals with context before selecting a cue. App permissions, synchronization, message formats, reconnect behavior, and confirmation flows remain design work. The phone has no wired links to either microcontroller.
 
-`scripts/stage-assets.mjs` copies canonical assets into ignored module-local directories for Vite. Website fonts, portraits, favicon and film are read from the frozen snapshot. The deployment consumes its own physical asset copies. `npm run engineering:check-copies` detects drift in its four shared engineering files.
-
-For a separately approved production asset update, use `node scripts/stage-assets.mjs release --update-snapshot` and review the updated static files and SHA-256 manifest as a release change. During this migration the manifest is pinned to the imported snapshot. The viewer and recovered website builds write to their own `dist` directories.
-
-The Pi supplier CAD stays LFS-managed at its new path with the original object ID. Font licenses are alongside the deployment fonts. Bundled dependency license copies are in [licenses](licenses/). Supplier STEP and media provenance is recorded in the engineering and migration documentation. An upstream redistribution grant is not inferred from file presence.
+[Component inventory](../hardware/electronics/bom/components.json) holds quantities and planning costs. [Netlist generation](../scripts/engineering/design-netlist.py) defines the electrical design intent. Supplier CAD and the retained cane structure feed the [Blender generator](../scripts/engineering/build-engineering.py). [Engineering data](../packages/engineering-data/README.md) feeds the React explorer and its circuit selections, exploded positions, and BOM. [Development](DEVELOPMENT.md) covers generation and validation.

@@ -7,7 +7,7 @@ import { loadModelData, ModelData } from './modelData';
 
 let modelPromise: Promise<GLTF> | undefined;
 function loadModel() {
-  return modelPromise ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/engineering/EKAN-engineering.glb').catch(error => { modelPromise = undefined; throw error; });
+  return modelPromise ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/engineering/ekan-assembly.glb').catch(error => { modelPromise = undefined; throw error; });
 }
 export interface ViewerHandle { reset: () => void; view: (name: string) => void }
 interface Props {

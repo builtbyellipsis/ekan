@@ -1,0 +1,17 @@
+{
+  "currency": "INR",
+  "budgetNote": "Planning estimate for electronics, excluding mechanical materials and integration. Reused devices are budgeted at zero. Prices and parts require verification.",
+  "items": [
+    {"id":"smartphone","name":"Reused Android smartphone","quantity":1,"amount":0,"members":["smartphone"]},
+    {"id":"controllers","name":"ESP32-C3 SuperMini","quantity":2,"amount":400,"members":["cane_mcu","strap_mcu"]},
+    {"id":"laser","name":"Line projector","quantity":1,"amount":200,"members":["laser"]},
+    {"id":"haptic_motor","name":"Coin vibration motor","quantity":1,"amount":40,"members":["haptic_motor"]},
+    {"id":"buzzer","name":"Active buzzer","quantity":1,"amount":20,"members":["buzzer"]},
+    {"id":"buttons","name":"Push buttons","quantity":2,"amount":20,"members":["cue_button","sos_button"]},
+    {"id":"strap_imu","name":"MPU6050 breakout","quantity":1,"amount":80,"members":["strap_imu"]},
+    {"id":"strap_battery","name":"Protected LiPo battery","quantity":1,"amount":150,"members":["strap_battery"]},
+    {"id":"power_support","name":"Charging and regulation budget","quantity":1,"amount":80,"members":["strap_charger","strap_reg","cane_protection","cue_supply"]},
+    {"id":"driver_support","name":"Switching and protection components","quantity":1,"amount":50,"members":["driver_laser","driver_haptic_motor","driver_buzzer","motor_protection"]},
+    {"id":"cane_power","name":"Reused power bank","quantity":1,"amount":0,"members":["cane_power"]}
+  ]
+}

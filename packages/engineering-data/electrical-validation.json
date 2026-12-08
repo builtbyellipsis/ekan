@@ -1,130 +1,57 @@
 {
-  "status": "PROPOSED — NOT ENGINEERING RELEASE",
-  "netlistSha256": "f6374b41c542ee2ba85e9506b23e30ffd2423b709473adaef45094be68616786",
+  "status": "Proposed virtual engineering design. Physical and clinical suitability are unverified.",
   "checks": [
-    {
-      "name": "Unique component and net identifiers",
-      "result": "pass"
-    },
-    {
-      "name": "Every logical endpoint exists, and each terminal belongs to one net",
-      "result": "pass"
-    },
-    {
-      "name": "Every declared terminal is connected",
-      "result": "pass"
-    },
-    {
-      "name": "No logical voltage mismatch on declared rails",
-      "result": "pass"
-    },
-    {
-      "name": "No electrical conductor between foot strap and cane",
-      "result": "pass"
-    },
-    {
-      "name": "Pi UART crosses TX/RX at 3.3V",
-      "result": "pass"
-    },
-    {
-      "name": "Requested cane and foot I2C assignments",
-      "result": "pass"
-    },
-    {
-      "name": "Actuators use gate resistors, pull-downs and MOSFET returns",
-      "result": "pass"
-    },
-    {
-      "name": "Every electrical component has exactly one assembly root",
-      "result": "pass"
-    },
-    {
-      "name": "Route endpoints match netlist and route coordinates",
-      "result": "pass"
-    },
-    {
-      "name": "All six feature flows reference existing physical assemblies",
-      "result": "pass"
-    },
-    {
-      "name": "Assembled coordinates and explosion offsets are finite",
-      "result": "pass"
-    },
-    {
-      "name": "GLB assembly metadata matches shared manifest",
-      "result": "pass"
-    },
-    {
-      "name": "Each routed physical branch has exactly one matching GLB mesh",
-      "result": "pass"
-    },
-    {
-      "name": "Pi UART and signal ground are located on the documented GPIO header",
-      "result": "pass"
-    }
+    "stable identifiers",
+    "isolated wired domains",
+    "wireless-only phone",
+    "BOM quantities and budget",
+    "assembly and mesh parity",
+    "route endpoints and blocked routes",
+    "mechanical limitations",
+    "source and output hashes"
   ],
   "counts": {
-    "components": 43,
-    "nets": 36,
-    "branches": 89,
-    "proposedRoutes": 46,
-    "blockedRoutes": 43,
-    "collisionCandidates": 1
+    "assemblies": 37,
+    "components": 21,
+    "nets": 21,
+    "modeledRoutes": 20,
+    "blockedRoutes": 17,
+    "collisionCandidates": 0
   },
   "releaseBlockers": [
-    "The GOOUUU S3 module identity conflicts with its filename. Confirm both controller variants and header maps.",
-    "ToF breakout supply and pull-up compatibility unverified",
-    "Powerbank output, protection and simultaneous PD rating unknown",
-    "Laser optical class and module supply unknown; keep disabled",
-    "Camera Wide lens identity unverified",
-    "All new carrier PCBs require schematic/layout review and procurement",
-    "Illustrative cane source requires dimensioned mechanical reference",
-    "Thermal, load-bearing, clinical and firmware performance not validated"
+    "Select handset and measure envelope, camera visibility, mount retention and load balance.",
+    "Identify both SuperMini boards and verify pin assignments, boot behavior, USB backfeed and I²C levels.",
+    "Verify supply, charging, cell protection, switch parts and actual current requirements.",
+    "Keep laser disabled pending electrical and optical safety assessment.",
+    "Confirm wiring clearance, mechanical loads and enclosure fit before fabrication.",
+    "Firmware, Android integration, assistive performance and clinical outcomes remain unvalidated."
   ],
-  "unresolvedRoutes": [
-    "MAIN_PI_INPUT:pi_fuse.IN>bank.PI_5V",
-    "PI_REGULATED_5V:pi_fuse.OUT>pi.USB_C_5V",
-    "AUX_INPUT:aux_fuse.IN>bank.AUX_5V",
-    "CANE_5V:aux_fuse.OUT>s3.5V",
-    "CANE_5V:aux_fuse.OUT>buzzer.PLUS",
-    "SENSOR_3V3:sensor_reg.OUT>imu.VCC",
-    "SENSOR_3V3:sensor_reg.OUT>tof.VCC",
-    "CANE_SDA:pull_cane_sda.A>s3.GPIO8",
-    "CANE_SDA:pull_cane_sda.A>imu.SDA",
-    "CANE_SDA:pull_cane_sda.A>tof.SDA",
-    "CANE_SCL:pull_cane_scl.A>s3.GPIO9",
-    "CANE_SCL:pull_cane_scl.A>imu.SCL",
-    "CANE_SCL:pull_cane_scl.A>tof.SCL",
-    "TOF_IRQ:tof_irq_pull.A>tof.INT",
-    "TOF_IRQ:tof_irq_pull.A>s3.GPIO4",
-    "CANE_IMU_IRQ:imu.INT>s3.GPIO5",
-    "TOF_RESET_LOW:tof_reset_pull.A>tof.I2C_RST",
-    "TOF_LPN_ENABLE:tof_lpn_pull.A>tof.LPn",
-    "PI_TX_TO_S3_RX:pi.GPIO14_TX>s3.GPIO17",
-    "S3_TX_TO_PI_RX:pi.GPIO15_RX>s3.GPIO16",
-    "MANUAL_INPUT:manual.SIGNAL>s3.GPIO11",
-    "SOS_INPUT:sos.SIGNAL>s3.GPIO12",
-    "LASER_CONTROL:rg_laser.A>s3.GPIO6",
-    "BUZZER_CONTROL:rg_buzzer.A>s3.GPIO7",
-    "BUZZER_SWITCHED_RETURN:q_buzzer.D>buzzer.MINUS",
-    "MOTOR_CONTROL:rg_motor.A>s3.GPIO10",
-    "FOOT_3V3:strap_reg.OUT>c3.3V3",
-    "FOOT_3V3:strap_reg.OUT>foot_imu.VCC",
-    "FOOT_SDA:pull_foot_sda.A>c3.GPIO4",
-    "FOOT_SDA:pull_foot_sda.A>foot_imu.SDA",
-    "FOOT_SCL:pull_foot_scl.A>c3.GPIO5",
-    "FOOT_SCL:pull_foot_scl.A>foot_imu.SCL",
-    "FOOT_IMU_IRQ:c3.GPIO6>foot_imu.INT",
-    "CANE_GND:pi.GND>s3.GND",
-    "CANE_GND:pi.GND>imu.GND",
-    "CANE_GND:pi.GND>imu.AD0",
-    "CANE_GND:pi.GND>tof.GND",
-    "CANE_GND:pi.GND>bank.GND",
-    "FOOT_GND:battery.MINUS>foot_imu.GND",
-    "FOOT_GND:battery.MINUS>foot_imu.AD0",
-    "FOOT_GND:battery.MINUS>c3.GND",
-    "CAMERA_CSI:pi.CAM0>camera.CSI",
-    "LOCAL_STORAGE:sd.CONTACTS>pi.SD"
-  ],
-  "scope": "Passing checks establish logical consistency only, not verified pin identities, adequate power, collision-free routing, PCB correctness, firmware reliability or clinical efficacy."
+  "sourceSha256": {
+    "hardware/electronics/bom/components.json": "dbb645c302f8f6cb1db49115a531b4cbe3406ce3c49e6b3564a29b2bc4a00b2e",
+    "hardware/cad/cad-inventory.json": "7b9966fd0d5b2663d771941737f3716870db2c2d00eb9b4cf2a85f78a1767f2f",
+    "hardware/cad/exports/EKAN.glb": "e045df373ef04805a1afa1843586543b23f6b13b836a452f54d69de17f4391af",
+    "scripts/engineering/design-netlist.py": "55a8a19c0914b99527639a6e2a32f56cb52466af4e88227829c619b406e57aec",
+    "scripts/engineering/build-engineering.py": "5ee967ced54c26c05574171e4acb40456534661ced1af9af39b4db21f8ec8f83",
+    "scripts/engineering/compress-engineering.mjs": "7309b2b67f650b2e6fe542dec12756ac66b3306177d3b36b6da906fe63f4be84",
+    "hardware/cad/components/coin-vibration-motor.step": "d798b78d956ed735b787ddfc103714658c5460e39fb9f5e1124bcc99c6eab6ff",
+    "hardware/cad/components/esp32-c3-supermini.step": "decf6e73388f0430bb384ef6fe1dfcfbeac818816341cfeae74aee66b77ec920",
+    "hardware/cad/components/mpu6050-gy521.step": "48872789ce8b8dc8b6a19dc9f3530cea80532341e92a343ec4f5401e8de144d4",
+    "hardware/cad/components/line-laser.step": "40f887d02982d16c3646608e182bffb67f006ad32d2d5ef5346a34bfc8706de4",
+    "hardware/cad/components/power-bank.step": "a8eaf75a1557e80e640818a6e827ccbf3a1182058f46becd0b1971c723720d68",
+    "hardware/cad/components/active-buzzer.step": "78ec0ea20e701d5b59380dca7068b003041100bb7db20c65a25d150e1fd033ed",
+    "hardware/cad/tessellation/buzzer.json.gz": "aa3cd73c98a35f153494488f57d4d17b66a957b8a7049cd694f19244a46f68a4",
+    "hardware/cad/tessellation/c3.json.gz": "7607759f93f737e29027c3fa7640b67ee32975d452f2a46bebe6de78c1e2efe0",
+    "hardware/cad/tessellation/imu.json.gz": "1520f3d80d7bc4183a9427b6a86a1bf7da188dea50d1398ed04868896dfb8e36",
+    "hardware/cad/tessellation/laser.json.gz": "3c3305d84776259440c0e0e6c0d4f3ca45a1970dd8a9e03b867b5dbea1cfeb22",
+    "hardware/cad/tessellation/motor.json.gz": "b27269b983ff1cc2774e36d776d6c48a4c54d4387c3f9159746c75e64cb3f860",
+    "hardware/cad/tessellation/power.json.gz": "2b4bf5a5c2d55131dfb2a54f1c976ff3e04bb14957a811fb47e17542e9aaac88"
+  },
+  "outputSha256": {
+    "netlist.json": "f80f5c4b9f259a3d73fdc53d5f184575c0ec7bc28f07e3295669a107e6497c87",
+    "assembly.json": "0b7c3f96898712de02449d0a5919502015647c060a7c7a5663467408b77c4533",
+    "routing.json": "aca1fe93d860d11061245014042c80485e8c9ce05bb52aa1a10df555326070b1",
+    "mechanical-validation.json": "57fb04acdd5acab8542188603bf6615d120f6beed73a52d18cf07937c7ff9b08",
+    "prices.json": "ba2b851e7ae70b2db128ac7af010313b4214ad39c50aa971878cea35f289f260",
+    "ekan-assembly.glb": "0f115e6c98881ca91ed0e63524f596c58a1b42878483b008412bde72b633dac2"
+  }
 }

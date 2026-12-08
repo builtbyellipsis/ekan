@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "predev": "node ../../../scripts/stage-assets.mjs website",
-    "prebuild": "node ../../../scripts/stage-assets.mjs website"
+    "predev": "node ../../../scripts/stage-assets.mjs",
+    "prebuild": "node ../../../scripts/stage-assets.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
@@ -17,6 +17,7 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.5",
     "@types/three": "^0.170.0",

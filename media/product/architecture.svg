@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title description">
+  <title id="title">EKAN system architecture</title>
+  <desc id="description">The Android phone exchanges cue commands and device status with the cane controller and receives motion samples from the footstrap. Each device has independent power.</desc>
+  <rect width="960" height="352" rx="24" fill="#151719"/>
+  <g fill="#222528" stroke="#414347">
+    <rect x="35" y="89" width="239" height="164" rx="16"/>
+    <rect x="351" y="89" width="258" height="164" rx="16"/>
+    <rect x="686" y="89" width="239" height="164" rx="16"/>
+  </g>
+  <g fill="#f2efe8" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+    <text x="154" y="141">Cane</text>
+    <text x="480" y="141">Android phone</text>
+    <text x="806" y="141">Footstrap</text>
+  </g>
+  <g fill="#cdc8be" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+    <text x="154" y="176">ESP32-C3 • cues • buttons</text>
+    <text x="154" y="206">Reused power bank</text>
+    <text x="480" y="176">Camera • IMU • decisions</text>
+    <text x="480" y="206">Internal battery</text>
+    <text x="806" y="176">ESP32-C3 • MPU6050</text>
+    <text x="806" y="206">Protected LiPo</text>
+    <text x="480" y="305">Cue commands and device status · Foot motion telemetry</text>
+  </g>
+  <g stroke="#edae70" fill="none" stroke-width="2">
+    <path d="M279 184h67m-59-5-8 5 8 5m51-10 8 5-8 5"/>
+    <path d="M680 184h-66m8-5-8 5 8 5"/>
+  </g>
+  <g fill="#edae70" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
+    <text x="313" y="166">BLE</text><text x="647" y="166">BLE</text>
+  </g>
+</svg>

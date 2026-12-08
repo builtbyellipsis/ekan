@@ -1,3 +1,3 @@
-# Shared
+# Shared firmware interfaces
 
-Reserved for protocols shared by the cane and strap. Define them alongside a validated firmware implementation.
+Planned home for common BLE protocol definitions and reusable device behavior once the cane, footstrap, and Android interfaces are agreed. [Firmware overview](../README.md)

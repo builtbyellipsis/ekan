@@ -18,3 +18,15 @@
 @media(max-width:760px){.story-copy section{grid-template-columns:65px 1fr;gap:20px;padding:40px 0;min-height:360px}.problem-number{font-size:60px}.story-copy p{font-size:13px}.feature-number{font-size:48px}.feature-row{min-height:290px;gap:20px}.feature-row h2{font-size:23px}.feature-row p{font-size:13px}.team-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-card>img{height:230px}.team-card-copy{padding:18px}.team-card h2{font-size:21px}.member-contribution{max-height:200px;opacity:1;margin-top:15px;font-size:12px}}@media(max-width:480px){.team-cards{grid-template-columns:1fr}.team-card>img{height:310px}}
 /* Mount the presentation on body so page animations cannot contain the fixed overlay. */
 body>.film-screen{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1000;isolation:isolate}.film-screen video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}.film-sound{position:absolute;bottom:25px;left:30px;background:#080a0c99;color:#f1eee7;border:1px solid #fff5;border-radius:25px;padding:9px 20px;font-size:12px}
+
+.engineering-details { margin: 3rem 0; max-width: 100%; }
+.engineering-details details { border-top: 1px solid currentColor; margin-top: 1.2rem; padding: 1rem 0; }
+.engineering-details summary { cursor: pointer; font-weight: 600; }
+.engineering-details p { margin: .75rem 0; }
+.engineering-details ul { padding-left: 1.25rem; }
+.engineering-details button { margin: .25rem .4rem .25rem 0; padding: .35rem .6rem; border: 1px solid currentColor; border-radius: .3rem; background: transparent; color: inherit; text-align: left; }
+.engineering-details button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.engineering-details table { width: 100%; text-align: left; border-collapse: collapse; }
+.engineering-details th, .engineering-details td { padding: .4rem; border-bottom: 1px solid currentColor; }
+.circuit-nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.circuit-net { border: 1px solid currentColor; border-radius: .5rem; padding: .75rem; overflow-wrap: anywhere; }

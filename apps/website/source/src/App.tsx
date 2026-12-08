@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Menu, Moon, RotateCcw, Sun, X } from 'lucide-react';
 import { CaneViewer, ViewerHandle } from './experience/CaneViewer';
-import { features, featureLabels, milestones, problemCopy, team } from './experience/content';
-import { loadModelData, ModelData, partName } from './experience/modelData';
+import { milestones, problemCopy, team } from './experience/content';
+import { inr, loadModelData, ModelData, partName } from './experience/modelData';
 import { VideoStory } from './experience/VideoStory';
-import pricing from './.generated/pricing.json';
+import { EngineeringDetails } from './experience/EngineeringDetails';
 
 type Page = 'overview' | 'problem' | 'features' | 'inside-ekan' | 'roadmap' | 'team';
 const tabs: { id: Page; label: string }[] = [
@@ -14,14 +14,12 @@ const tabs: { id: Page; label: string }[] = [
 ];
 function route(): Page {
   if (location.pathname.replace(/\/$/, '') === '/problem') return 'problem';
+  if (location.pathname.replace(/\/$/, '') === '/engineering') return 'inside-ekan';
   const hash = location.hash.slice(1);
   if (hash === 'ekan-today') return 'roadmap';
   return tabs.find(t => t.id === hash)?.id ?? 'overview';
 }
 const href = (page: Page) => page === 'problem' ? '/problem' : page === 'overview' ? '/' : `/#${page}`;
-const inr = (value: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
-const prices: Record<string, { amount: number; kind: string; source: string | null; note: string }> = pricing.parts;
-
 export default function App() {
   const [page, setPage] = useState<Page>(route);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem('ekan-theme') ?? 'dark'; } catch { return 'dark'; } });
@@ -70,9 +68,16 @@ export default function App() {
   }
   const current = modelData?.assembly[selected];
   const availableParts = Object.values(modelData?.assembly ?? {}).filter(p => (p.zone === 'strap') === (mode === 'strap'));
-  const mainPartIds = ['shaft', 'grip', 's3', 'imu', 'tof', 'laser', 'motor', 'buzzer', 'pi', 'camera', 'bank', 'sd', 'c3', 'foot_imu', 'battery', 'strap_shell', 'strap_band'];
-  const mainParts = availableParts.filter(p => mainPartIds.includes(p.id) || p.id === selected);
+  const mainPartIds = ['shaft', 'grip', 'cane_mcu', 'laser', 'haptic_motor', 'buzzer', 'cue_button', 'sos_button',
+    'cane_power', 'strap_mcu', 'strap_imu', 'strap_battery', 'strap_shell', 'strap_band'];
+  const mainParts = availableParts.filter(part => mainPartIds.includes(part.id) || part.id === selected);
+  const features = modelData?.features ?? [];
   const currentFeature = features.find(f => f.id === (page === 'features' ? feature : flow));
+  const budget = modelData?.prices.items.find(item => item.members.includes(selected));
+  const showPrice = (id: string) => {
+    const item = modelData?.prices.items.find(entry => entry.members.includes(id));
+    return showPrices && item?.members.length === 1 ? ' · ' + inr(item.amount) : '';
+  };
   const link = (id: Page, label: string, className = 'text-link') => <a className={className} href={href(id)} onClick={event => { event.preventDefault(); navigate(id); }}>{label}<ArrowRight size={17} /></a>;
 
   return <div className="site-shell">
@@ -92,7 +97,7 @@ export default function App() {
         <div className="home-copy">
           <p className="eyebrow">A little support. A little independence.</p>
           <h1 id="home-title">A cue for<br />the <em>next step.</em></h1>
-          <p className="intro">A walking cane designed around the moments Parkinson’s makes movement difficult.</p>
+          <p className="intro">A virtual assistive cane, footstrap and Android phone system for exploring walking support in Parkinson’s.</p>
           <div className="hero-actions">{link('inside-ekan', 'Meet Ekan', 'button button--solid')}{link('problem', 'The story')}</div>
           
         </div>
@@ -108,8 +113,8 @@ export default function App() {
 
       {page === 'features' && <section className="features-page" aria-labelledby="features-title">
         <div className="section-intro"><p className="eyebrow">Designed around everyday movement</p><h1 id="features-title">Features</h1><p className="intro">Small signals. <em>Considered support.</em></p></div>
-        <div className="features-layout"><div className="feature-list">{features.map((f, index) => <button className={`feature-row ${feature === f.id ? 'is-active' : ''}`} key={f.id} onClick={() => setFeature(f.id)} aria-pressed={feature === f.id}><span className="feature-number">0{index + 1}</span><span><h2>{f.title}</h2><p>{f.text}</p></span></button>)}</div>
-          <div className="feature-model"><CaneViewer theme={theme} highlights={currentFeature?.parts} cutaway /><div className="feature-model-caption"><span>{featureLabels[feature - 1]}</span><span className="muted">Related parts illuminated</span></div><p className="fine-print">Planned functions shown through the hardware. Firmware and clinical evaluation are still ahead.</p></div>
+        <div className="features-layout"><div className="feature-list">{features.map((f, index) => <button className={`feature-row ${feature === f.id ? 'is-active' : ''}`} key={f.id} onClick={() => setFeature(f.id)} aria-pressed={feature === f.id}><span className="feature-number">0{index + 1}</span><span><h2>{f.name}</h2><p>{f.description}</p></span></button>)}</div>
+          <div className="feature-model"><CaneViewer theme={theme} mode={mode} highlights={currentFeature?.components} cutaway /><div className="feature-model-caption"><span>{currentFeature?.name}</span><button className="text-link" onClick={() => setMode(mode === 'cane' ? 'strap' : 'cane')}>{mode === 'cane' ? 'Show footstrap' : 'Show cane'}</button></div><p className="fine-print">Planned functions shown through the hardware. Firmware and clinical evaluation are still ahead.</p></div>
         </div>
       </section>}
 
@@ -117,24 +122,26 @@ export default function App() {
         <div className="section-intro inside-heading"><div><p className="eyebrow">Get to know the cane</p><h1 id="inside-title">Inside Ekan</h1></div><p>Take it apart.<br /><em>See what makes it work.</em></p></div>
         <div className="workbench"><div className="workbench-model">
           <div className="assembly-tabs" role="group" aria-label="Assembly">{(['cane', 'strap'] as const).map(m => <button key={m} aria-pressed={mode === m} onClick={() => { setMode(m); setSelected(''); setFlow(0); }}>{m === 'cane' ? 'Cane' : 'Ankle strap'}</button>)}</div>
-          <CaneViewer ref={viewer} theme={theme} mode={mode} explode={explode} cutaway={cutaway} wiring={wiring} selected={selected} highlights={currentFeature?.parts} tilt={tilt} onSelect={selectPart} />
+          <CaneViewer ref={viewer} theme={theme} mode={mode} explode={explode} cutaway={cutaway} wiring={wiring} selected={selected} highlights={currentFeature?.components} tilt={tilt} onSelect={selectPart} />
           <button className="icon-button reset-view" aria-label="Reset view" onClick={() => { setSelected(''); setFlow(0); setExplode(0); setCutaway(false); setWiring(false); setTilt(0); viewer.current?.reset(); }}><RotateCcw size={17} /></button>
         </div><aside className="workbench-controls" aria-label="Cane controls">
           <div className="primary-controls"><div className="control-heading"><h2>{mode === 'cane' ? 'The whole cane.' : 'In step with you.'}</h2><p>{mode === 'cane' ? 'Explore the assembly, down to the details.' : 'Independent motion sensing, linked over Bluetooth.'}</p></div>
           <label className="explode-label" htmlFor="explode"><span>Explode</span><span>{Math.round(explode * 100)}%</span></label><input id="explode" aria-label="Explode assembly" type="range" min="0" max="1" step="0.01" value={explode} onChange={e => setExplode(Number(e.target.value))} />
           <div className="toggle-row"><span>See inside</span><button role="switch" aria-checked={cutaway} aria-label="See inside" className="switch" onClick={() => setCutaway(!cutaway)} /></div>
           <div className="toggle-row"><span>Prices <small>INR</small></span><button role="switch" aria-checked={showPrices} aria-label="Show prices" className="switch" onClick={() => setShowPrices(!showPrices)} /></div></div>
-          <div className="part-picker"><label htmlFor="component">Explore a part</label><div className="select-wrap"><select id="component" value={selected} onChange={e => selectPart(e.target.value)}><option value="">Whole assembly</option>{mainParts.map(p => <option key={p.id} value={p.id}>{partName(p)}{showPrices ? ` · ${inr(prices[p.id]?.amount ?? 0)}` : ''}</option>)}</select><ChevronDown size={16} /></div>
+          <div className="part-picker"><label htmlFor="component">Explore a part</label><div className="select-wrap"><select id="component" value={selected} onChange={e => selectPart(e.target.value)}><option value="">Whole assembly</option>{mainParts.map(p => <option key={p.id} value={p.id}>{partName(p)}{showPrice(p.id)}</option>)}</select><ChevronDown size={16} /></div>
           {dataError && <p className="fine-print">Component data couldn’t load. Reload to try again.</p>}
-          {current && <div className="part-detail" aria-live="polite"><h3>{partName(current)}</h3><p>{modelData?.components[selected]?.purpose ?? 'A serviceable part of the cane’s structure and enclosure.'}</p></div>}
-          {showPrices && <div className="price-detail" aria-live="polite">{current && prices[selected] && <><div className="price-line"><span>{prices[selected].kind === 'retail' ? 'Listed price' : 'Budget estimate'}</span><strong>{inr(prices[selected].amount)}</strong></div><p className="fine-print">{prices[selected].note} {prices[selected].source && <a href={prices[selected].source} target="_blank" rel="noreferrer">Source ↗</a>}</p></>}<details className="price-notes"><summary>How prices are estimated</summary><p className="fine-print">{pricing.note}</p><a className="fine-print" href="/engineering/prices.json" download>All prices & sources ↓</a></details></div>}
+          {current && <div className="part-detail" aria-live="polite"><h3>{partName(current)}</h3><p>{modelData?.components[selected]?.purpose ?? 'A serviceable part of the cane’s structure and enclosure.'}</p>{modelData?.components[selected]?.terminalStatus && <p>{modelData.components[selected].terminalStatus}</p>}</div>}
+          {showPrices && budget && <p className="fine-print">{budget.name} · {inr(budget.amount)} group estimate</p>}
+
           </div>
-          <details className="more-controls"><summary>More to explore<ChevronDown size={15} /></summary><div className="advanced-content"><label htmlFor="all-components">All components</label><select id="all-components" value={selected} onChange={e => selectPart(e.target.value)}><option value="">Whole assembly</option>{availableParts.map(p => <option key={p.id} value={p.id}>{partName(p)}{showPrices ? ` · ${inr(prices[p.id].amount)}` : ''}</option>)}</select><label htmlFor="flow">Feature</label><select id="flow" value={flow} onChange={e => { setFlow(Number(e.target.value)); setSelected(''); setMode('cane'); }}><option value="0">All parts</option>{features.map((f, i) => <option key={f.id} value={f.id}>{featureLabels[i]}</option>)}</select>
+          <details className="more-controls"><summary>More to explore<ChevronDown size={15} /></summary><div className="advanced-content"><label htmlFor="all-components">All components</label><select id="all-components" value={selected} onChange={e => selectPart(e.target.value)}><option value="">Whole assembly</option>{availableParts.map(p => <option key={p.id} value={p.id}>{partName(p)}{showPrice(p.id)}</option>)}</select><label htmlFor="flow">Feature</label><select id="flow" value={flow} onChange={e => { const id = Number(e.target.value); setFlow(id); setSelected(''); const parts = features.find(f => f.id === id)?.components ?? []; setMode(parts.some(part => modelData?.assembly[part]?.zone === 'strap') ? 'strap' : 'cane'); }}><option value="0">All parts</option>{features.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
           <div className="toggle-row"><span>Wiring</span><button role="switch" aria-label="Show wiring" aria-checked={wiring} className="switch" onClick={() => setWiring(!wiring)} /></div>{wiring && <p className="fine-print">Mapped routes only. Wiring hides while exploded.</p>}
           <label className="explode-label" htmlFor="tilt"><span>Cane tilt</span><span>{tilt}°</span></label><input id="tilt" type="range" min="-18" max="18" value={tilt} onChange={e => setTilt(Number(e.target.value))} />
           <div className="view-presets" role="group" aria-label="Camera view">{['Front', 'Side', 'Top'].map(v => <button key={v} onClick={() => viewer.current?.view(v.toLowerCase())}>{v}</button>)}</div></div></details>
           <p className="fine-print model-note">Design under development. Fit, power, and performance need physical testing.</p>
         </aside></div>
+        {modelData && <EngineeringDetails data={modelData} selected={selected} selectPart={selectPart} /> }
       </section>}
 
       {page === 'roadmap' && <section className="roadmap-page" aria-labelledby="roadmap-title"><div className="section-intro"><p className="eyebrow">One step at a time</p><h1 id="roadmap-title">Roadmap</h1></div><div className="roadmap"><svg className="road" viewBox="0 0 1000 1020" preserveAspectRatio="none" aria-hidden="true"><path className="road-edge" d="M 500 -40 C 500 40 650 50 650 130 S 350 220 350 330 S 650 420 650 530 S 350 620 350 730 S 500 850 500 1060" /><path className="road-asphalt" d="M 500 -40 C 500 40 650 50 650 130 S 350 220 350 330 S 650 420 650 530 S 350 620 350 730 S 500 850 500 1060" /><path className="road-dashes" d="M 500 -40 C 500 40 650 50 650 130 S 350 220 350 330 S 650 420 650 530 S 350 620 350 730 S 500 850 500 1060" /></svg><ol>{milestones.map(([title, text, state], i) => <li key={title} className={`road-stop road-stop--${i + 1} ${i === 1 ? 'is-current' : ''}`}><span className="road-pin">{i === 0 ? <Check size={16} /> : `0${i + 1}`}</span><article><span className="road-state">{state}</span><h2>{title}</h2><p>{text}</p></article></li>)}</ol></div></section>}
