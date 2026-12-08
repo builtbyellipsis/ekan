@@ -1,0 +1,10 @@
+name: Hardware or data discrepancy
+description: Report an engineering assumption, CAD issue or validation mismatch
+body:
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and affected assembly
+      description: Include asset revision, evidence, observed mismatch and unresolved assumptions.
+    validations:
+      required: true

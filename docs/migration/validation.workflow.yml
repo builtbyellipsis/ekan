@@ -1,0 +1,65 @@
+name: Validate EKAN
+on:
+  pull_request:
+    paths:
+      - 'apps/engineering-viewer/**'
+      - 'apps/website/**'
+      - 'packages/engineering-data/**'
+      - 'hardware/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'docs/migration/production.sha256'
+      - 'package.json'
+      - '.github/workflows/validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Engineering and snapshot integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run engineering:validate
+      - run: npm run engineering:check-copies
+      - run: npm run snapshot:verify
+
+  browser:
+    name: Build viewer and check browser flows
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/engineering-viewer/package-lock.json
+      - run: npm ci
+        working-directory: apps/engineering-viewer
+      - run: npm run viewer:build
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/engineering-viewer
+      - name: Run viewer and website smoke checks
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(node -p "require('./apps/engineering-viewer/node_modules/@playwright/test').chromium.executablePath()")"
+          node apps/engineering-viewer/node_modules/vite/bin/vite.js preview apps/engineering-viewer --host 127.0.0.1 --port 5174 --strictPort &
+          viewer=$!
+          node scripts/serve-snapshot.cjs &
+          website=$!
+          trap 'kill "$viewer" "$website" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:5174/ > /dev/null
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:5177/problem > /dev/null
+          npm run viewer:browser
+          npm run website:browser -- http://127.0.0.1:5177 .artifacts/website
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: .artifacts

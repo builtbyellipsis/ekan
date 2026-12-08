@@ -1,0 +1,30 @@
+{
+  "name": "ekan-3d-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "cad:prepare": "node tools/prepare-cad.mjs",
+    "engineering:netlist": "python3 ../../scripts/engineering/design-netlist.py",
+    "engineering:build": "blender --background --factory-startup --python-exit-code 1 --python ../../scripts/engineering/build-engineering.py && node tools/compress-engineering.mjs",
+    "engineering:validate": "node ../../tests/engineering/validate-engineering.mjs",
+    "test:browser": "node ../../tests/browser/viewer.cjs",
+    "predev": "node ../../scripts/stage-assets.mjs viewer",
+    "prebuild": "node ../../scripts/stage-assets.mjs viewer"
+  },
+  "dependencies": {
+    "meshoptimizer": "^1.3.0",
+    "occt-import-js": "^0.0.23",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.65.1",
+    "vite": "^6.1.0"
+  }
+}

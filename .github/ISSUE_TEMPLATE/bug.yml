@@ -1,0 +1,10 @@
+name: Software bug
+description: Report a reproducible website or engineering viewer issue
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include URL, browser, steps, expected and observed behavior.
+    validations:
+      required: true
