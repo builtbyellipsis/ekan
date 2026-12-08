@@ -1,155 +1,121 @@
 [
   {
-    "id": "MAIN_PI_INPUT:pi_fuse.IN>bank.PI_5V",
-    "net": "MAIN_PI_INPUT",
+    "id": "laser_control:driver_laser.CONTROL>cane_mcu.LASER",
+    "net": "laser_control",
     "source": {
-      "component": "pi_fuse",
-      "terminal": "IN"
+      "component": "driver_laser",
+      "terminal": "CONTROL"
     },
     "destination": {
-      "component": "bank",
-      "terminal": "PI_5V"
+      "component": "cane_mcu",
+      "terminal": "LASER"
     },
-    "category": "power",
-    "radiusMm": 0.45,
+    "category": "gpio",
+    "radiusMm": 0.25,
     "status": "blocked_unmapped_terminal",
     "pointsMm": [],
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "PI_REGULATED_5V:pi_fuse.OUT>pi.USB_C_5V",
-    "net": "PI_REGULATED_5V",
+    "id": "laser_supply:cue_supply.LASER>laser.PLUS",
+    "net": "laser_supply",
     "source": {
-      "component": "pi_fuse",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pi",
-      "terminal": "USB_C_5V"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "AUX_INPUT:aux_fuse.IN>bank.AUX_5V",
-    "net": "AUX_INPUT",
-    "source": {
-      "component": "aux_fuse",
-      "terminal": "IN"
-    },
-    "destination": {
-      "component": "bank",
-      "terminal": "AUX_5V"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_5V:aux_fuse.OUT>s3.5V",
-    "net": "CANE_5V",
-    "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "5V"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_5V:aux_fuse.OUT>sensor_reg.IN",
-    "net": "CANE_5V",
-    "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "sensor_reg",
-      "terminal": "IN"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -5.0,
-        510.50001,
-        -30.5
-      ],
-      [
-        -5.0,
-        508.50001,
-        39.5
-      ],
-      [
-        -18.27,
-        705.50003,
-        39.5
-      ],
-      [
-        -18.27,
-        703.50003,
-        36.5
-      ]
-    ]
-  },
-  {
-    "id": "CANE_5V:aux_fuse.OUT>motor_reg.IN",
-    "net": "CANE_5V",
-    "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "motor_reg",
-      "terminal": "IN"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -5.0,
-        510.50001,
-        -30.5
-      ],
-      [
-        -5.0,
-        508.50001,
-        39.5
-      ],
-      [
-        -12.27,
-        705.50003,
-        39.5
-      ],
-      [
-        -12.27,
-        703.50003,
-        36.5
-      ]
-    ]
-  },
-  {
-    "id": "CANE_5V:aux_fuse.OUT>laser.PLUS",
-    "net": "CANE_5V",
-    "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
+      "component": "cue_supply",
+      "terminal": "LASER"
     },
     "destination": {
       "component": "laser",
+      "terminal": "PLUS"
+    },
+    "category": "power",
+    "radiusMm": 0.45,
+    "status": "proposed_unvalidated_route",
+    "pointsMm": [
+      [
+        -6.27,
+        510.50001,
+        -30.5
+      ],
+      [
+        -6.27,
+        508.50001,
+        42.0
+      ],
+      [
+        -37.35,
+        684.6334,
+        42.0
+      ],
+      [
+        -37.35,
+        682.6334,
+        39.0
+      ]
+    ]
+  },
+  {
+    "id": "laser_return:driver_laser.LOAD>laser.MINUS",
+    "net": "laser_return",
+    "source": {
+      "component": "driver_laser",
+      "terminal": "LOAD"
+    },
+    "destination": {
+      "component": "laser",
+      "terminal": "MINUS"
+    },
+    "category": "driver",
+    "radiusMm": 0.25,
+    "status": "proposed_unvalidated_route",
+    "pointsMm": [
+      [
+        -17.0,
+        703.50003,
+        36.5
+      ],
+      [
+        -17.0,
+        701.50003,
+        42.0
+      ],
+      [
+        -34.65,
+        684.6334,
+        42.0
+      ],
+      [
+        -34.65,
+        682.6334,
+        39.0
+      ]
+    ]
+  },
+  {
+    "id": "haptic_motor_control:driver_haptic_motor.CONTROL>cane_mcu.HAPTIC",
+    "net": "haptic_motor_control",
+    "source": {
+      "component": "driver_haptic_motor",
+      "terminal": "CONTROL"
+    },
+    "destination": {
+      "component": "cane_mcu",
+      "terminal": "HAPTIC"
+    },
+    "category": "gpio",
+    "radiusMm": 0.25,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "haptic_motor_supply:cue_supply.HAPTIC>haptic_motor.PLUS",
+    "net": "haptic_motor_supply",
+    "source": {
+      "component": "cue_supply",
+      "terminal": "HAPTIC"
+    },
+    "destination": {
+      "component": "haptic_motor",
       "terminal": "PLUS"
     },
     "category": "power",
@@ -164,26 +130,154 @@
       [
         -5.0,
         508.50001,
-        27.06416
+        -2.9906499999999996
       ],
       [
-        -37.35,
-        682.21584,
-        27.06416
+        10.625,
+        891.24903,
+        -2.9906499999999996
       ],
       [
-        -37.35,
-        680.21584,
-        24.06416
+        10.625,
+        889.24903,
+        -5.99065
       ]
     ]
   },
   {
-    "id": "CANE_5V:aux_fuse.OUT>buzzer.PLUS",
-    "net": "CANE_5V",
+    "id": "haptic_motor_supply:cue_supply.HAPTIC>motor_protection.SUPPLY",
+    "net": "haptic_motor_supply",
     "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
+      "component": "cue_supply",
+      "terminal": "HAPTIC"
+    },
+    "destination": {
+      "component": "motor_protection",
+      "terminal": "SUPPLY"
+    },
+    "category": "power",
+    "radiusMm": 0.45,
+    "status": "proposed_unvalidated_route",
+    "pointsMm": [
+      [
+        -5.0,
+        510.50001,
+        -30.5
+      ],
+      [
+        -5.0,
+        508.50001,
+        39.5
+      ],
+      [
+        -5.635,
+        705.50003,
+        39.5
+      ],
+      [
+        -5.635,
+        703.50003,
+        36.5
+      ]
+    ]
+  },
+  {
+    "id": "haptic_motor_return:driver_haptic_motor.LOAD>haptic_motor.MINUS",
+    "net": "haptic_motor_return",
+    "source": {
+      "component": "driver_haptic_motor",
+      "terminal": "LOAD"
+    },
+    "destination": {
+      "component": "haptic_motor",
+      "terminal": "MINUS"
+    },
+    "category": "driver",
+    "radiusMm": 0.25,
+    "status": "proposed_unvalidated_route",
+    "pointsMm": [
+      [
+        -11.0,
+        703.50003,
+        36.5
+      ],
+      [
+        -11.0,
+        701.50003,
+        39.5
+      ],
+      [
+        9.375,
+        891.24903,
+        39.5
+      ],
+      [
+        9.375,
+        889.24903,
+        -5.99065
+      ]
+    ]
+  },
+  {
+    "id": "haptic_motor_return:driver_haptic_motor.LOAD>motor_protection.RETURN",
+    "net": "haptic_motor_return",
+    "source": {
+      "component": "driver_haptic_motor",
+      "terminal": "LOAD"
+    },
+    "destination": {
+      "component": "motor_protection",
+      "terminal": "RETURN"
+    },
+    "category": "driver",
+    "radiusMm": 0.25,
+    "status": "proposed_unvalidated_route",
+    "pointsMm": [
+      [
+        -11.0,
+        703.50003,
+        36.5
+      ],
+      [
+        -11.0,
+        701.50003,
+        39.5
+      ],
+      [
+        -4.365,
+        705.50003,
+        39.5
+      ],
+      [
+        -4.365,
+        703.50003,
+        36.5
+      ]
+    ]
+  },
+  {
+    "id": "buzzer_control:driver_buzzer.CONTROL>cane_mcu.BUZZER",
+    "net": "buzzer_control",
+    "source": {
+      "component": "driver_buzzer",
+      "terminal": "CONTROL"
+    },
+    "destination": {
+      "component": "cane_mcu",
+      "terminal": "BUZZER"
+    },
+    "category": "gpio",
+    "radiusMm": 0.25,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "buzzer_supply:cue_supply.BUZZER>buzzer.PLUS",
+    "net": "buzzer_supply",
+    "source": {
+      "component": "cue_supply",
+      "terminal": "BUZZER"
     },
     "destination": {
       "component": "buzzer",
@@ -196,926 +290,11 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "CANE_5V:aux_fuse.OUT>d_buzzer.K",
-    "net": "CANE_5V",
+    "id": "buzzer_return:driver_buzzer.LOAD>buzzer.MINUS",
+    "net": "buzzer_return",
     "source": {
-      "component": "aux_fuse",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "d_buzzer",
-      "terminal": "K"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -5.0,
-        510.50001,
-        -30.5
-      ],
-      [
-        -5.0,
-        508.50001,
-        38.325
-      ],
-      [
-        13.65,
-        714.00001,
-        38.325
-      ],
-      [
-        13.65,
-        712.00001,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>imu.VCC",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "imu",
-      "terminal": "VCC"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>tof.VCC",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "VCC"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>tof_lpn_pull.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "tof_lpn_pull",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        1.65,
-        708.00003,
-        39.5
-      ],
-      [
-        1.65,
-        706.00003,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>tof_irq_pull.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "tof_irq_pull",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        7.65,
-        708.00003,
-        39.5
-      ],
-      [
-        7.65,
-        706.00003,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>pull_cane_sda.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_cane_sda",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        7.65,
-        719.99999,
-        39.5
-      ],
-      [
-        7.65,
-        717.99999,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>pull_cane_scl.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_cane_scl",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        13.65,
-        719.99999,
-        39.5
-      ],
-      [
-        13.65,
-        717.99999,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>pull_manual_input.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_manual_input",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        -16.35,
-        726.00004,
-        39.5
-      ],
-      [
-        -16.35,
-        724.00004,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SENSOR_3V3:sensor_reg.OUT>pull_sos_input.B",
-    "net": "SENSOR_3V3",
-    "source": {
-      "component": "sensor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_sos_input",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -17.0,
-        701.50003,
-        39.5
-      ],
-      [
-        -10.35,
-        726.00004,
-        39.5
-      ],
-      [
-        -10.35,
-        724.00004,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "MOTOR_3V0:motor_reg.OUT>motor.PLUS",
-    "net": "MOTOR_3V0",
-    "source": {
-      "component": "motor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "motor",
-      "terminal": "PLUS"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -11.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -11.0,
-        701.50003,
-        39.5
-      ],
-      [
-        10.625,
-        891.24903,
-        39.5
-      ],
-      [
-        10.625,
-        889.24903,
-        -5.99065
-      ]
-    ]
-  },
-  {
-    "id": "MOTOR_3V0:motor_reg.OUT>d_motor.K",
-    "net": "MOTOR_3V0",
-    "source": {
-      "component": "motor_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "d_motor",
-      "terminal": "K"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -11.0,
-        703.50003,
-        36.5
-      ],
-      [
-        -11.0,
-        701.50003,
-        39.5
-      ],
-      [
-        1.65,
-        719.99999,
-        39.5
-      ],
-      [
-        1.65,
-        717.99999,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "CANE_SDA:pull_cane_sda.A>s3.GPIO8",
-    "net": "CANE_SDA",
-    "source": {
-      "component": "pull_cane_sda",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO8"
-    },
-    "category": "i2c_sda",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_SDA:pull_cane_sda.A>imu.SDA",
-    "net": "CANE_SDA",
-    "source": {
-      "component": "pull_cane_sda",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "imu",
-      "terminal": "SDA"
-    },
-    "category": "i2c_sda",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_SDA:pull_cane_sda.A>tof.SDA",
-    "net": "CANE_SDA",
-    "source": {
-      "component": "pull_cane_sda",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "SDA"
-    },
-    "category": "i2c_sda",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_SCL:pull_cane_scl.A>s3.GPIO9",
-    "net": "CANE_SCL",
-    "source": {
-      "component": "pull_cane_scl",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO9"
-    },
-    "category": "i2c_scl",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_SCL:pull_cane_scl.A>imu.SCL",
-    "net": "CANE_SCL",
-    "source": {
-      "component": "pull_cane_scl",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "imu",
-      "terminal": "SCL"
-    },
-    "category": "i2c_scl",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_SCL:pull_cane_scl.A>tof.SCL",
-    "net": "CANE_SCL",
-    "source": {
-      "component": "pull_cane_scl",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "SCL"
-    },
-    "category": "i2c_scl",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "TOF_IRQ:tof_irq_pull.A>tof.INT",
-    "net": "TOF_IRQ",
-    "source": {
-      "component": "tof_irq_pull",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "INT"
-    },
-    "category": "interrupt",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "TOF_IRQ:tof_irq_pull.A>s3.GPIO4",
-    "net": "TOF_IRQ",
-    "source": {
-      "component": "tof_irq_pull",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO4"
-    },
-    "category": "interrupt",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_IMU_IRQ:imu.INT>s3.GPIO5",
-    "net": "CANE_IMU_IRQ",
-    "source": {
-      "component": "imu",
-      "terminal": "INT"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO5"
-    },
-    "category": "interrupt",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "TOF_RESET_LOW:tof_reset_pull.A>tof.I2C_RST",
-    "net": "TOF_RESET_LOW",
-    "source": {
-      "component": "tof_reset_pull",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "I2C_RST"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "TOF_LPN_ENABLE:tof_lpn_pull.A>tof.LPn",
-    "net": "TOF_LPN_ENABLE",
-    "source": {
-      "component": "tof_lpn_pull",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "LPn"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "PI_TX_TO_S3_RX:pi.GPIO14_TX>s3.GPIO17",
-    "net": "PI_TX_TO_S3_RX",
-    "source": {
-      "component": "pi",
-      "terminal": "GPIO14_TX"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO17"
-    },
-    "category": "uart",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "S3_TX_TO_PI_RX:pi.GPIO15_RX>s3.GPIO16",
-    "net": "S3_TX_TO_PI_RX",
-    "source": {
-      "component": "pi",
-      "terminal": "GPIO15_RX"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO16"
-    },
-    "category": "uart",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "MANUAL_INPUT:manual.SIGNAL>s3.GPIO11",
-    "net": "MANUAL_INPUT",
-    "source": {
-      "component": "manual",
-      "terminal": "SIGNAL"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO11"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "MANUAL_INPUT:manual.SIGNAL>pull_manual_input.A",
-    "net": "MANUAL_INPUT",
-    "source": {
-      "component": "manual",
-      "terminal": "SIGNAL"
-    },
-    "destination": {
-      "component": "pull_manual_input",
-      "terminal": "A"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        61.365,
-        904.50001,
-        6.5
-      ],
-      [
-        61.365,
-        902.50001,
-        38.325
-      ],
-      [
-        -17.65,
-        726.00004,
-        38.325
-      ],
-      [
-        -17.65,
-        724.00004,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "SOS_INPUT:sos.SIGNAL>s3.GPIO12",
-    "net": "SOS_INPUT",
-    "source": {
-      "component": "sos",
-      "terminal": "SIGNAL"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO12"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "SOS_INPUT:sos.SIGNAL>pull_sos_input.A",
-    "net": "SOS_INPUT",
-    "source": {
-      "component": "sos",
-      "terminal": "SIGNAL"
-    },
-    "destination": {
-      "component": "pull_sos_input",
-      "terminal": "A"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        91.365,
-        904.50001,
-        6.5
-      ],
-      [
-        91.365,
-        902.50001,
-        38.325
-      ],
-      [
-        -11.65,
-        726.00004,
-        38.325
-      ],
-      [
-        -11.65,
-        724.00004,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "LASER_CONTROL:rg_laser.A>s3.GPIO6",
-    "net": "LASER_CONTROL",
-    "source": {
-      "component": "rg_laser",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO6"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "LASER_GATE:rg_laser.B>q_laser.G",
-    "net": "LASER_GATE",
-    "source": {
-      "component": "rg_laser",
-      "terminal": "B"
-    },
-    "destination": {
-      "component": "q_laser",
-      "terminal": "G"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -16.35,
-        712.00001,
-        35.325
-      ],
-      [
-        -16.35,
-        710.00001,
-        38.325
-      ],
-      [
-        12.05,
-        707.00004,
-        38.325
-      ],
-      [
-        12.05,
-        705.00004,
-        35.1
-      ]
-    ]
-  },
-  {
-    "id": "LASER_GATE:rg_laser.B>rpd_laser.A",
-    "net": "LASER_GATE",
-    "source": {
-      "component": "rg_laser",
-      "terminal": "B"
-    },
-    "destination": {
-      "component": "rpd_laser",
-      "terminal": "A"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -16.35,
-        712.00001,
-        35.325
-      ],
-      [
-        -16.35,
-        710.00001,
-        38.325
-      ],
-      [
-        -11.65,
-        714.00001,
-        38.325
-      ],
-      [
-        -11.65,
-        712.00001,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "LASER_SWITCHED_RETURN:q_laser.D>laser.MINUS",
-    "net": "LASER_SWITCHED_RETURN",
-    "source": {
-      "component": "q_laser",
-      "terminal": "D"
-    },
-    "destination": {
-      "component": "laser",
-      "terminal": "MINUS"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        13.0,
-        707.00002,
-        35.1
-      ],
-      [
-        13.0,
-        705.00002,
-        38.1
-      ],
-      [
-        -34.65,
-        682.21584,
-        38.1
-      ],
-      [
-        -34.65,
-        680.21584,
-        24.06416
-      ]
-    ]
-  },
-  {
-    "id": "BUZZER_CONTROL:rg_buzzer.A>s3.GPIO7",
-    "net": "BUZZER_CONTROL",
-    "source": {
-      "component": "rg_buzzer",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO7"
-    },
-    "category": "gpio",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "BUZZER_GATE:rg_buzzer.B>q_buzzer.G",
-    "net": "BUZZER_GATE",
-    "source": {
-      "component": "rg_buzzer",
-      "terminal": "B"
-    },
-    "destination": {
-      "component": "q_buzzer",
-      "terminal": "G"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        1.65,
-        712.00001,
-        35.325
-      ],
-      [
-        1.65,
-        710.00001,
-        38.325
-      ],
-      [
-        -5.95,
-        713.00003,
-        38.325
-      ],
-      [
-        -5.95,
-        711.00003,
-        35.1
-      ]
-    ]
-  },
-  {
-    "id": "BUZZER_GATE:rg_buzzer.B>rpd_buzzer.A",
-    "net": "BUZZER_GATE",
-    "source": {
-      "component": "rg_buzzer",
-      "terminal": "B"
-    },
-    "destination": {
-      "component": "rpd_buzzer",
-      "terminal": "A"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        1.65,
-        712.00001,
-        35.325
-      ],
-      [
-        1.65,
-        710.00001,
-        38.325
-      ],
-      [
-        6.35,
-        714.00001,
-        38.325
-      ],
-      [
-        6.35,
-        712.00001,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "BUZZER_SWITCHED_RETURN:q_buzzer.D>buzzer.MINUS",
-    "net": "BUZZER_SWITCHED_RETURN",
-    "source": {
-      "component": "q_buzzer",
-      "terminal": "D"
+      "component": "driver_buzzer",
+      "terminal": "LOAD"
     },
     "destination": {
       "component": "buzzer",
@@ -1128,52 +307,15 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "BUZZER_SWITCHED_RETURN:q_buzzer.D>d_buzzer.A",
-    "net": "BUZZER_SWITCHED_RETURN",
+    "id": "cue_button_input:cue_button.SIGNAL>cane_mcu.CUE",
+    "net": "cue_button_input",
     "source": {
-      "component": "q_buzzer",
-      "terminal": "D"
+      "component": "cue_button",
+      "terminal": "SIGNAL"
     },
     "destination": {
-      "component": "d_buzzer",
-      "terminal": "A"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -5.0,
-        713.0,
-        35.1
-      ],
-      [
-        -5.0,
-        711.0,
-        38.325
-      ],
-      [
-        12.35,
-        714.00001,
-        38.325
-      ],
-      [
-        12.35,
-        712.00001,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "MOTOR_CONTROL:rg_motor.A>s3.GPIO10",
-    "net": "MOTOR_CONTROL",
-    "source": {
-      "component": "rg_motor",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "s3",
-      "terminal": "GPIO10"
+      "component": "cane_mcu",
+      "terminal": "CUE"
     },
     "category": "gpio",
     "radiusMm": 0.25,
@@ -1182,162 +324,102 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "MOTOR_GATE:rg_motor.B>q_motor.G",
-    "net": "MOTOR_GATE",
+    "id": "sos_button_input:sos_button.SIGNAL>cane_mcu.SOS",
+    "net": "sos_button_input",
     "source": {
-      "component": "rg_motor",
-      "terminal": "B"
+      "component": "sos_button",
+      "terminal": "SIGNAL"
     },
     "destination": {
-      "component": "q_motor",
-      "terminal": "G"
+      "component": "cane_mcu",
+      "terminal": "SOS"
     },
-    "category": "driver",
+    "category": "gpio",
     "radiusMm": 0.25,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "cane_bank_input:cane_protection.IN>cane_power.OUT",
+    "net": "cane_bank_input",
+    "source": {
+      "component": "cane_protection",
+      "terminal": "IN"
+    },
+    "destination": {
+      "component": "cane_power",
+      "terminal": "OUT"
+    },
+    "category": "power",
+    "radiusMm": 0.45,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "cane_bank_input:cane_protection.IN>cue_supply.IN",
+    "net": "cane_bank_input",
+    "source": {
+      "component": "cane_protection",
+      "terminal": "IN"
+    },
+    "destination": {
+      "component": "cue_supply",
+      "terminal": "IN"
+    },
+    "category": "power",
+    "radiusMm": 0.45,
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -10.35,
-        717.99999,
-        35.325
+        -13.27,
+        510.50001,
+        -30.5
       ],
       [
-        -10.35,
-        715.99999,
-        38.325
+        -13.27,
+        508.50001,
+        -27.5
       ],
       [
-        -17.95,
-        719.00001,
-        38.325
+        -7.54,
+        512.50001,
+        -27.5
       ],
       [
-        -17.95,
-        717.00001,
-        35.1
+        -7.54,
+        510.50001,
+        -30.5
       ]
     ]
   },
   {
-    "id": "MOTOR_GATE:rg_motor.B>rpd_motor.A",
-    "net": "MOTOR_GATE",
+    "id": "cane_controller_supply:cane_protection.MCU_OUT>cane_mcu.SUPPLY",
+    "net": "cane_controller_supply",
     "source": {
-      "component": "rg_motor",
-      "terminal": "B"
+      "component": "cane_protection",
+      "terminal": "MCU_OUT"
     },
     "destination": {
-      "component": "rpd_motor",
-      "terminal": "A"
+      "component": "cane_mcu",
+      "terminal": "SUPPLY"
     },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -10.35,
-        717.99999,
-        35.325
-      ],
-      [
-        -10.35,
-        715.99999,
-        38.325
-      ],
-      [
-        -5.65,
-        719.99999,
-        38.325
-      ],
-      [
-        -5.65,
-        717.99999,
-        35.325
-      ]
-    ]
+    "category": "power",
+    "radiusMm": 0.45,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "MOTOR_SWITCHED_RETURN:q_motor.D>motor.MINUS",
-    "net": "MOTOR_SWITCHED_RETURN",
+    "id": "strap_cell:strap_battery.PLUS>strap_charger.BAT",
+    "net": "strap_cell",
     "source": {
-      "component": "q_motor",
-      "terminal": "D"
-    },
-    "destination": {
-      "component": "motor",
-      "terminal": "MINUS"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        718.99998,
-        35.1
-      ],
-      [
-        -17.0,
-        716.99998,
-        38.1
-      ],
-      [
-        9.375,
-        891.24903,
-        38.1
-      ],
-      [
-        9.375,
-        889.24903,
-        -5.99065
-      ]
-    ]
-  },
-  {
-    "id": "MOTOR_SWITCHED_RETURN:q_motor.D>d_motor.A",
-    "net": "MOTOR_SWITCHED_RETURN",
-    "source": {
-      "component": "q_motor",
-      "terminal": "D"
-    },
-    "destination": {
-      "component": "d_motor",
-      "terminal": "A"
-    },
-    "category": "driver",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -17.0,
-        718.99998,
-        35.1
-      ],
-      [
-        -17.0,
-        716.99998,
-        38.325
-      ],
-      [
-        0.35,
-        719.99999,
-        38.325
-      ],
-      [
-        0.35,
-        717.99999,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "FOOT_BATTERY:battery.PLUS>charger.BAT",
-    "net": "FOOT_BATTERY",
-    "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "PLUS"
     },
     "destination": {
-      "component": "charger",
+      "component": "strap_charger",
       "terminal": "BAT"
     },
     "category": "power",
@@ -1367,10 +449,10 @@
     ]
   },
   {
-    "id": "FOOT_BATTERY:battery.PLUS>strap_switch.IN",
-    "net": "FOOT_BATTERY",
+    "id": "strap_cell:strap_battery.PLUS>strap_switch.IN",
+    "net": "strap_cell",
     "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "PLUS"
     },
     "destination": {
@@ -1404,15 +486,15 @@
     ]
   },
   {
-    "id": "FOOT_SWITCHED_BATTERY:strap_switch.OUT>strap_reg.VIN",
-    "net": "FOOT_SWITCHED_BATTERY",
+    "id": "strap_switched_input:strap_switch.OUT>strap_reg.IN",
+    "net": "strap_switched_input",
     "source": {
       "component": "strap_switch",
       "terminal": "OUT"
     },
     "destination": {
       "component": "strap_reg",
-      "terminal": "VIN"
+      "terminal": "IN"
     },
     "category": "power",
     "radiusMm": 0.45,
@@ -1441,15 +523,15 @@
     ]
   },
   {
-    "id": "FOOT_3V3:strap_reg.OUT>c3.3V3",
-    "net": "FOOT_3V3",
+    "id": "strap_sensor_supply:strap_reg.OUT>strap_mcu.SUPPLY",
+    "net": "strap_sensor_supply",
     "source": {
       "component": "strap_reg",
       "terminal": "OUT"
     },
     "destination": {
-      "component": "c3",
-      "terminal": "3V3"
+      "component": "strap_mcu",
+      "terminal": "SUPPLY"
     },
     "category": "power",
     "radiusMm": 0.45,
@@ -1458,15 +540,15 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "FOOT_3V3:strap_reg.OUT>foot_imu.VCC",
-    "net": "FOOT_3V3",
+    "id": "strap_sensor_supply:strap_reg.OUT>strap_imu.SUPPLY",
+    "net": "strap_sensor_supply",
     "source": {
       "component": "strap_reg",
       "terminal": "OUT"
     },
     "destination": {
-      "component": "foot_imu",
-      "terminal": "VCC"
+      "component": "strap_imu",
+      "terminal": "SUPPLY"
     },
     "category": "power",
     "radiusMm": 0.45,
@@ -1475,174 +557,15 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "FOOT_3V3:strap_reg.OUT>pull_foot_sda.B",
-    "net": "FOOT_3V3",
-    "source": {
-      "component": "strap_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_foot_sda",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        245.0,
-        120.50001,
-        20.5
-      ],
-      [
-        245.0,
-        118.50001,
-        23.5
-      ],
-      [
-        252.64999,
-        125.0,
-        23.5
-      ],
-      [
-        252.64999,
-        123.0,
-        19.325
-      ]
-    ]
-  },
-  {
-    "id": "FOOT_3V3:strap_reg.OUT>pull_foot_scl.B",
-    "net": "FOOT_3V3",
-    "source": {
-      "component": "strap_reg",
-      "terminal": "OUT"
-    },
-    "destination": {
-      "component": "pull_foot_scl",
-      "terminal": "B"
-    },
-    "category": "power",
-    "radiusMm": 0.45,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        245.0,
-        120.50001,
-        20.5
-      ],
-      [
-        245.0,
-        118.50001,
-        23.5
-      ],
-      [
-        259.64999,
-        125.0,
-        23.5
-      ],
-      [
-        259.64999,
-        123.0,
-        19.325
-      ]
-    ]
-  },
-  {
-    "id": "FOOT_SDA:pull_foot_sda.A>c3.GPIO4",
-    "net": "FOOT_SDA",
-    "source": {
-      "component": "pull_foot_sda",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "c3",
-      "terminal": "GPIO4"
-    },
-    "category": "i2c_sda",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_SDA:pull_foot_sda.A>foot_imu.SDA",
-    "net": "FOOT_SDA",
-    "source": {
-      "component": "pull_foot_sda",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "foot_imu",
-      "terminal": "SDA"
-    },
-    "category": "i2c_sda",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_SCL:pull_foot_scl.A>c3.GPIO5",
-    "net": "FOOT_SCL",
-    "source": {
-      "component": "pull_foot_scl",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "c3",
-      "terminal": "GPIO5"
-    },
-    "category": "i2c_scl",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_SCL:pull_foot_scl.A>foot_imu.SCL",
-    "net": "FOOT_SCL",
-    "source": {
-      "component": "pull_foot_scl",
-      "terminal": "A"
-    },
-    "destination": {
-      "component": "foot_imu",
-      "terminal": "SCL"
-    },
-    "category": "i2c_scl",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_IMU_IRQ:c3.GPIO6>foot_imu.INT",
-    "net": "FOOT_IMU_IRQ",
-    "source": {
-      "component": "c3",
-      "terminal": "GPIO6"
-    },
-    "destination": {
-      "component": "foot_imu",
-      "terminal": "INT"
-    },
-    "category": "interrupt",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_CHARGE_5V:charge_port.5V>charger.USB5",
-    "net": "FOOT_CHARGE_5V",
+    "id": "strap_charge_input:charge_port.OUT>strap_charger.IN",
+    "net": "strap_charge_input",
     "source": {
       "component": "charge_port",
-      "terminal": "5V"
+      "terminal": "OUT"
     },
     "destination": {
-      "component": "charger",
-      "terminal": "USB5"
+      "component": "strap_charger",
+      "terminal": "IN"
     },
     "category": "power",
     "radiusMm": 0.45,
@@ -1671,14 +594,48 @@
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>s3.GND",
-    "net": "CANE_GND",
+    "id": "strap_sda:strap_mcu.SDA>strap_imu.SDA",
+    "net": "strap_sda",
     "source": {
-      "component": "pi",
+      "component": "strap_mcu",
+      "terminal": "SDA"
+    },
+    "destination": {
+      "component": "strap_imu",
+      "terminal": "SDA"
+    },
+    "category": "i2c_sda",
+    "radiusMm": 0.25,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "strap_scl:strap_mcu.SCL>strap_imu.SCL",
+    "net": "strap_scl",
+    "source": {
+      "component": "strap_mcu",
+      "terminal": "SCL"
+    },
+    "destination": {
+      "component": "strap_imu",
+      "terminal": "SCL"
+    },
+    "category": "i2c_scl",
+    "radiusMm": 0.25,
+    "status": "blocked_unmapped_terminal",
+    "pointsMm": [],
+    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
+  },
+  {
+    "id": "cane_ground:cane_protection.GND>cane_mcu.GND",
+    "net": "cane_ground",
+    "source": {
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "s3",
+      "component": "cane_mcu",
       "terminal": "GND"
     },
     "category": "ground",
@@ -1688,14 +645,14 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "CANE_GND:pi.GND>imu.GND",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>cane_power.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "imu",
+      "component": "cane_power",
       "terminal": "GND"
     },
     "category": "ground",
@@ -1705,48 +662,14 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "CANE_GND:pi.GND>imu.AD0",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>cue_supply.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "imu",
-      "terminal": "AD0"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_GND:pi.GND>tof.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "tof",
-      "terminal": "GND"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_GND:pi.GND>manual.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "manual",
+      "component": "cue_supply",
       "terminal": "GND"
     },
     "category": "ground",
@@ -1754,127 +677,36 @@
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        62.635,
-        906.50001,
-        69.838
-      ],
-      [
-        62.635,
-        904.50001,
-        6.5
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>sos.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "sos",
-      "terminal": "GND"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        92.635,
-        906.50001,
-        69.838
-      ],
-      [
-        92.635,
-        904.50001,
-        6.5
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>bank.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "bank",
-      "terminal": "GND"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "CANE_GND:pi.GND>pi_fuse.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "pi_fuse",
-      "terminal": "GND"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        510.50001,
+        -30.5
       ],
       [
         -10.73,
+        508.50001,
+        -27.5
+      ],
+      [
+        -2.46,
         512.50001,
-        69.838
+        -27.5
       ],
       [
-        -10.73,
+        -2.46,
         510.50001,
         -30.5
       ]
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>aux_fuse.GND",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>driver_laser.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "aux_fuse",
+      "component": "driver_laser",
       "terminal": "GND"
     },
     "category": "ground",
@@ -1882,56 +714,19 @@
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        -3.73,
-        512.50001,
-        69.838
-      ],
-      [
-        -3.73,
+        -10.73,
         510.50001,
         -30.5
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>sensor_reg.GND",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "sensor_reg",
-      "terminal": "GND"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
       ],
       [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        508.50001,
+        39.5
       ],
       [
         -15.73,
         705.50003,
-        69.838
+        39.5
       ],
       [
         -15.73,
@@ -1941,14 +736,14 @@
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>motor_reg.GND",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>driver_haptic_motor.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "motor_reg",
+      "component": "driver_haptic_motor",
       "terminal": "GND"
     },
     "category": "ground",
@@ -1956,19 +751,19 @@
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
+        -10.73,
+        510.50001,
+        -30.5
       ],
       [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        508.50001,
+        39.5
       ],
       [
         -9.73,
         705.50003,
-        69.838
+        39.5
       ],
       [
         -9.73,
@@ -1978,273 +773,125 @@
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>tof_reset_pull.B",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>driver_buzzer.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "tof_reset_pull",
-      "terminal": "B"
+      "component": "driver_buzzer",
+      "terminal": "GND"
     },
     "category": "ground",
     "radiusMm": 0.25,
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
+        -10.73,
+        510.50001,
+        -30.5
       ],
       [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        508.50001,
+        39.5
       ],
       [
-        -4.35,
-        708.00003,
-        69.838
+        2.27,
+        705.50003,
+        39.5
       ],
       [
-        -4.35,
-        706.00003,
-        35.325
+        2.27,
+        703.50003,
+        36.5
       ]
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>q_laser.S",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>cue_button.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "q_laser",
-      "terminal": "S"
+      "component": "cue_button",
+      "terminal": "GND"
     },
     "category": "ground",
     "radiusMm": 0.25,
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
+        -10.73,
+        510.50001,
+        -30.5
       ],
       [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        508.50001,
+        9.5
       ],
       [
-        13.95,
-        707.00004,
-        69.838
+        62.635,
+        906.50001,
+        9.5
       ],
       [
-        13.95,
-        705.00004,
-        35.1
+        62.635,
+        904.50001,
+        6.5
       ]
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>rpd_laser.B",
-    "net": "CANE_GND",
+    "id": "cane_ground:cane_protection.GND>sos_button.GND",
+    "net": "cane_ground",
     "source": {
-      "component": "pi",
+      "component": "cane_protection",
       "terminal": "GND"
     },
     "destination": {
-      "component": "rpd_laser",
-      "terminal": "B"
+      "component": "sos_button",
+      "terminal": "GND"
     },
     "category": "ground",
     "radiusMm": 0.25,
     "status": "proposed_unvalidated_route",
     "pointsMm": [
       [
-        -26.58517,
-        559.64997,
-        66.838
+        -10.73,
+        510.50001,
+        -30.5
       ],
       [
-        -26.58517,
-        557.64997,
-        69.838
+        -10.73,
+        508.50001,
+        9.5
       ],
       [
-        -10.35,
-        714.00001,
-        69.838
+        92.635,
+        906.50001,
+        9.5
       ],
       [
-        -10.35,
-        712.00001,
-        35.325
+        92.635,
+        904.50001,
+        6.5
       ]
     ]
   },
   {
-    "id": "CANE_GND:pi.GND>q_buzzer.S",
-    "net": "CANE_GND",
+    "id": "strap_ground:strap_battery.MINUS>strap_mcu.GND",
+    "net": "strap_ground",
     "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "q_buzzer",
-      "terminal": "S"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        -4.05,
-        713.00003,
-        69.838
-      ],
-      [
-        -4.05,
-        711.00003,
-        35.1
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>rpd_buzzer.B",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "rpd_buzzer",
-      "terminal": "B"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        7.65,
-        714.00001,
-        69.838
-      ],
-      [
-        7.65,
-        712.00001,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>q_motor.S",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "q_motor",
-      "terminal": "S"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        -16.05,
-        719.00001,
-        69.838
-      ],
-      [
-        -16.05,
-        717.00001,
-        35.1
-      ]
-    ]
-  },
-  {
-    "id": "CANE_GND:pi.GND>rpd_motor.B",
-    "net": "CANE_GND",
-    "source": {
-      "component": "pi",
-      "terminal": "GND"
-    },
-    "destination": {
-      "component": "rpd_motor",
-      "terminal": "B"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "proposed_unvalidated_route",
-    "pointsMm": [
-      [
-        -26.58517,
-        559.64997,
-        66.838
-      ],
-      [
-        -26.58517,
-        557.64997,
-        69.838
-      ],
-      [
-        -4.35,
-        719.99999,
-        69.838
-      ],
-      [
-        -4.35,
-        717.99999,
-        35.325
-      ]
-    ]
-  },
-  {
-    "id": "FOOT_GND:battery.MINUS>foot_imu.GND",
-    "net": "FOOT_GND",
-    "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "MINUS"
     },
     "destination": {
-      "component": "foot_imu",
+      "component": "strap_mcu",
       "terminal": "GND"
     },
     "category": "ground",
@@ -2254,31 +901,14 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "FOOT_GND:battery.MINUS>foot_imu.AD0",
-    "net": "FOOT_GND",
+    "id": "strap_ground:strap_battery.MINUS>strap_imu.GND",
+    "net": "strap_ground",
     "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "MINUS"
     },
     "destination": {
-      "component": "foot_imu",
-      "terminal": "AD0"
-    },
-    "category": "ground",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "FOOT_GND:battery.MINUS>c3.GND",
-    "net": "FOOT_GND",
-    "source": {
-      "component": "battery",
-      "terminal": "MINUS"
-    },
-    "destination": {
-      "component": "c3",
+      "component": "strap_imu",
       "terminal": "GND"
     },
     "category": "ground",
@@ -2288,14 +918,14 @@
     "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   },
   {
-    "id": "FOOT_GND:battery.MINUS>charger.GND",
-    "net": "FOOT_GND",
+    "id": "strap_ground:strap_battery.MINUS>strap_charger.GND",
+    "net": "strap_ground",
     "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "MINUS"
     },
     "destination": {
-      "component": "charger",
+      "component": "strap_charger",
       "terminal": "GND"
     },
     "category": "ground",
@@ -2325,10 +955,10 @@
     ]
   },
   {
-    "id": "FOOT_GND:battery.MINUS>strap_reg.GND",
-    "net": "FOOT_GND",
+    "id": "strap_ground:strap_battery.MINUS>strap_reg.GND",
+    "net": "strap_ground",
     "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "MINUS"
     },
     "destination": {
@@ -2362,10 +992,10 @@
     ]
   },
   {
-    "id": "FOOT_GND:battery.MINUS>charge_port.GND",
-    "net": "FOOT_GND",
+    "id": "strap_ground:strap_battery.MINUS>charge_port.GND",
+    "net": "strap_ground",
     "source": {
-      "component": "battery",
+      "component": "strap_battery",
       "terminal": "MINUS"
     },
     "destination": {
@@ -2397,39 +1027,5 @@
         20.5
       ]
     ]
-  },
-  {
-    "id": "CAMERA_CSI:pi.CAM0>camera.CSI",
-    "net": "CAMERA_CSI",
-    "source": {
-      "component": "pi",
-      "terminal": "CAM0"
-    },
-    "destination": {
-      "component": "camera",
-      "terminal": "CSI"
-    },
-    "category": "ribbon",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
-  },
-  {
-    "id": "LOCAL_STORAGE:sd.CONTACTS>pi.SD",
-    "net": "LOCAL_STORAGE",
-    "source": {
-      "component": "sd",
-      "terminal": "CONTACTS"
-    },
-    "destination": {
-      "component": "pi",
-      "terminal": "SD"
-    },
-    "category": "storage",
-    "radiusMm": 0.25,
-    "status": "blocked_unmapped_terminal",
-    "pointsMm": [],
-    "reason": "At least one terminal lacks a physical mapping. See component terminal status."
   }
 ]

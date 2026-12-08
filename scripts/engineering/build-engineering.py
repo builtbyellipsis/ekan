@@ -7,10 +7,6 @@ D=json.loads((OUT/'netlist.json').read_text()); INV=json.loads((ROOT/'hardware/c
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.length_unit='MILLIMETERS'
 bpy.ops.import_scene.gltf(filepath=str(ROOT/'hardware/cad/exports/EKAN.glb'))
-backup=ROOT/'hardware/cad/assemblies/EKAN-original-import.blend'
-backup.parent.mkdir(exist_ok=True)
-if not backup.exists():
- bpy.ops.wm.save_as_mainfile(filepath=str(backup))
 source_roots=[o for o in bpy.context.scene.objects if o.parent is None]
 # Source has illustrative units, not dimensioned CAD. Calibrate to ~0.9m cane.
 # This uniform conversion preserves every external proportion, and is explicitly provisional.
@@ -62,17 +58,13 @@ for source in source_roots:
     geom[id].remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
 # Install imported CAD at true millimetre scale. No stretch-to-fit or duplicates.
 placements={
- 's3':([0,.775,.033],[0,0,0],[.10,.035,.07]),
- 'imu':([-.018,.731,.030],[0,0,0],[-.10,-.01,.08]),
- 'tof':([0,.701,.056],[0,0,0],[.09,-.03,.08]),
- 'motor':([.01,.888,.002],[math.pi/2,0,0],[-.06,.10,.06]),
- 'laser':([-.036,.660,.035],[.9,0,0],[-.10,-.04,.07]),
+ 'cane_mcu':([0,.775,.031],[0,0,0],[.10,.035,.07]),
+ 'haptic_motor':([.01,.888,.002],[math.pi/2,0,0],[-.06,.10,.06]),
+ 'laser':([-.036,.660,.035],[math.pi/2,0,0],[-.10,-.04,.07]),
  'buzzer':([.019,.730,.053],[0,0,0],[.08,-.005,.10]),
- 'pi':([0,.590,.065],[0,0,math.pi/2],[.12,0,.10]),
- 'camera':([0,.659,.080],[0,0,0],[.10,.06,.12]),
- 'bank':([0,.430,-.034],[0,0,0],[-.12,0,-.08]),
- 'c3':([.255,.156,.025],[math.pi/2,0,0],[.045,.04,.045]),
- 'foot_imu':([.278,.130,.025],[0,0,0],[.07,.015,.065])}
+ 'cane_power':([0,.430,-.034],[0,0,0],[-.12,0,-.08]),
+ 'strap_mcu':([.255,.156,.025],[math.pi/2,0,0],[.045,.04,.045]),
+ 'strap_imu':([.278,.130,.025],[0,0,0],[.07,.015,.065])}
 def importcad(id,asset):
  pos,rot,exp=placements[id];c=D['components'][id];root=empty(id,c['name'],c['zone'],pos,exp)
  dat=json.load(gzip.open(ROOT/('hardware/cad/tessellation/'+asset+'.json.gz'),'rt'));info=INV[asset];center=[(a+b)/2 for a,b in zip(info['min'],info['max'])]
@@ -98,56 +90,19 @@ def enclosure(id,name,zone,pos,size,offset):
   for y in [-h/2+.007,h/2-.007]:cyl(id,'Mount post',.002,.004,(x,y,-d/2+.003),black,root)
  cover=empty(id+'_cover',name+' · removable cover',zone,(pos[0],pos[1],pos[2]+d/2+.001),(0,0,.11),True)
  cube(id+'_cover','Face plate',(w,h,.002),(0,0,0),shellmat,cover)
- # Parametric slotted ventilation through cover (separate strips leave real gaps).
- if id=='ai_shell':
-  ob=geom[id+'_cover'].pop();bpy.data.objects.remove(ob,do_unlink=True)
-  for x in [-1,1]:cube(id+'_cover','Cover edge',(.012,h,.002),(x*(w-.012)/2,0,0),shellmat,cover)
-  for j in range(12):cube(id+'_cover','Vent rib',(w-.024,.004,.002),(0,-h/2+.003+j*(h-.006)/11,0),shellmat,cover)
  return root
-# Pi plus plug and ribbon clearance. Back wall above shaft, front ventilation.
-enclosure('ai_shell','AI enclosure','ai',[0,.590,.063],[.072,.107,.036],[-.10,0,0])
-# The STEP board mounts vertically. Its USB-C and HDMI connectors face right,
-# while stacked USB-A and Ethernet face the top edge.
-root=parts['ai_shell']
-for ob in list(geom['ai_shell']):
- right=ob.name.startswith('Side wall') and ob.location.x>0
- top=ob.name.startswith('End wall') and ob.location.y>0
- if not (right or top):continue
- geom['ai_shell'].remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
- if right:
-  # Right-side service opening covers the USB-C and HDMI port envelopes.
-  for low,high in [(-.0535,-.0425),(.003,.0535)]:
-   cube('ai_shell','Side service jamb',(.002,high-low,.036),(.035,(low+high)/2,0),shellmat,root)
-  for low,high in [(-.018,-.011),(.004,.018)]:
-   cube('ai_shell','Side service rim',(.002,.0455,high-low),(.035,-.01975,(low+high)/2),shellmat,root)
- else:
-  for x in [-.031,.031]:cube('ai_shell','Top port jamb',(.010,.002,.036),(x,.0525,0),shellmat,root)
-  cube('ai_shell','Top port rim',(.052,.002,.005),(0,.0525,-.0155),shellmat,root)
-# Camera open bezel: physical opening, no solid plane in lens path.
-root=empty('camera_mount','Camera optical bezel','ai',[0,.659,.08],[-.07,.04,0],True)
-for x in [-.015,.015]:cube('camera_mount','Bezel rail',(.003,.033,.022),(x,0,0),shellmat,root)
-for y in [-.0165,.0165]:cube('camera_mount','Bezel edge',(.027,.003,.022),(0,y,0),shellmat,root)
-# Optical opening cut through the original removable cover without resizing the cane.
-bpy.context.view_layer.update()
-bpy.ops.mesh.primitive_cube_add(size=1,location=(0,.701,.058));cutter=bpy.context.object;cutter.name='ToF aperture cutting tool';cutter.dimensions=(.029,.016,.032)
-bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-for ob in geom['control_cover']:
- if ob.type=='MESH' and 'lid' in ob.name.lower():
-  mod=ob.modifiers.new('ToF optical opening','BOOLEAN');mod.object=cutter;mod.operation='DIFFERENCE';bpy.context.view_layer.objects.active=ob
-  bpy.ops.object.modifier_apply(modifier=mod.name)
-bpy.data.objects.remove(cutter,do_unlink=True)
 # Laser split saddle, attached outside unmodified load-bearing tube.
 root=empty('laser_mount','Laser clamp','control',[-.036,.660,.035],[-.08,-.04,0],True)
 for x in [-.009,.009]:cube('laser_mount','Clamp cheek',(.003,.036,.016),(x,0,0),shellmat,root)
 cube('laser_mount','Clamp bridge',(.020,.012,.006),(.018,0,-.012),shellmat,root)
 # Physical buttons with terminals in handle.
-for id,x,col in [('manual',.062,gold),('sos',.092,red)]:
+for id,x,col in [('cue_button',.062,gold),('sos_button',.092,red)]:
  r=empty(id,D['components'][id]['name'],'handle',[x,.907,.005],[x*.4,.08,.05]);cube(id,'Switch body',(.008,.006,.008),(0,0,0),black,r);cyl(id,'Button cap',.004,.004,(0,.005,0),col,r,'Y')
 # Serviceable powerbank cradle: open short ends preserve charging-port access.
-r=empty('bank_cradle','Powerbank retention cradle','power',[0,.430,-.034],[-.09,0,-.05],True)
+r=empty('cane_power_cradle','Powerbank retention cradle','power',[0,.430,-.034],[-.09,0,-.05],True)
 bw,bh,bd=[v*.001 for v in INV['power']['dimensionsMm']]
-cube('bank_cradle','Cradle back',(bw+.006,bh+.004,.002),(0,0,bd/2+.002),shellmat,r)
-for sign in [-1,1]:cube('bank_cradle','Retention rail',(.002,bh+.004,bd+.006),(sign*(bw/2+.003),0,0),shellmat,r)
+cube('cane_power_cradle','Cradle back',(bw+.006,bh+.004,.002),(0,0,bd/2+.002),shellmat,r)
+for sign in [-1,1]:cube('cane_power_cradle','Retention rail',(.002,bh+.004,bd+.006),(sign*(bw/2+.003),0,0),shellmat,r)
 # Split-collar concepts connect the new housings to the existing tube without drilling it.
 def collar(id, y, z, span, offset, zone):
  root=empty(id,'Split shaft mounting collar',zone,[0,y,0],offset)
@@ -166,8 +121,7 @@ def collar(id, y, z, span, offset, zone):
   cube(id,'Clamp lug',(.008,.012,.008),(x,0,0),shellmat,root)
   cyl(id,'Clamp fastener',.0025,.003,(x,0,.005),metal,root)
  cube(id,'Housing mounting bridge',(.023,.012,span),(0,0,z),shellmat,root)
-for i,y in enumerate([.563,.620]):collar('ai_clamp_'+str(i+1),y,.030,.032,[-.12,0,0],'ai')
-for i,y in enumerate([.385,.478]):collar('bank_clamp_'+str(i+1),y,-.020,.009,[.10,0,-.06],'power')
+for i,y in enumerate([.385,.478]):collar('cane_power_clamp_'+str(i+1),y,-.020,.009,[.10,0,-.06],'power')
 # Ankle assembly, independent from cane; housing stacked for battery / boards.
 enclosure('strap_shell','Ankle electronics enclosure','strap',[.266,.143,.014],[.062,.062,.032],[-.04,-.035,0])
 r=empty('strap_band','Elastic ankle strap','strap',[.266,.143,-.018],[0,-.07,0],True)
@@ -178,7 +132,7 @@ for j in range(65):
  for y in [-.018,.018]:v.append((.041*math.cos(a),y,.029*math.sin(a)-.026))
 for j in range(64):f.append((j*2,j*2+1,j*2+3,j*2+2))
 mesh('strap_band','Woven elastic loop',v,f,material('Woven elastic',(.10,.12,.145)),r)
-r=empty('battery',D['components']['battery']['name'],'strap',[.266,.143,.006],[0,-.03,.08]);cube('battery','Proposed pouch cell envelope',(.040,.025,.005),(0,0,0),material('Pouch foil',(.45,.47,.50),.5),r)
+r=empty('strap_battery',D['components']['strap_battery']['name'],'strap',[.266,.143,.006],[0,-.03,.08]);cube('strap_battery','Proposed pouch cell envelope',(.040,.025,.005),(0,0,0),material('Pouch foil',(.45,.47,.50),.5),r)
 # Purpose-built carrier CAD models are proposed geometry, not replacements for supplied boards.
 carrier_specs={
  'driver_carrier':('Three-channel actuator carrier','control',[0,.712,.033],[.046,.025,.0016]),
@@ -196,7 +150,7 @@ for id,(name,zone,pos,size) in carrier_specs.items():
    for k in range(16):ff.append((2*k,2*k+1,2*k+3,2*k+2))
    mesh(id,'Plated mounting ring',vv,ff,gold,r)
 # Small netlist components are installed on proposed carriers and get individually selectable geometry.
-small=[id for id in D['components'] if id not in parts and id not in ['sd','strap_switch','charge_port']]
+small=[id for id in D['components'] if id not in parts and id not in ['strap_switch','charge_port'] and not D['components'][id].get('virtualOnly')]
 count={}
 for id in small:
  c=D['components'][id];carrier='strap_carrier' if c['zone']=='strap' else 'power_carrier' if c['zone']=='power' else 'driver_carrier';host=parts[carrier]
@@ -206,12 +160,12 @@ for id in small:
  if id.startswith('q_'):
   cube(id,'SOT-23 mould',(.0029,.0013,.001),(0,0,.0004),black,r)
   for px,py in [(-.00095,-.001),( .00095,-.001),(0,.001)]:cube(id,'SOT-23 lead',(.0005,.001,.0002),(px,py,0),metal,r)
- elif id.startswith(('rg_','rpd_','pull_','d_','tof_')):
+ elif id.startswith(('rg_','rpd_','pull_','d_')):
   cube(id,'Proposed passive package',(.0016,.0008,.0006),(0,0,0),black,r)
   for x in [-.00065,.00065]:cube(id,'End termination',(.0003,.00085,.00065),(x,0,0),metal,r)
  else:
   cube(id,'Carrier module substrate',(.005,.005,.0008),(0,0,0),pcbmat,r);cube(id,'Regulator / protection IC',(.003,.003,.001),(0,0,.001),black,r)
-for id,pos,size in [('sd',[0,.544,.056],[.011,.015,.001]),('strap_switch',[.291,.146,.020],[.006,.008,.005]),('charge_port',[.266,.114,.019],[.009,.007,.004])]:
+for id,pos,size in [('strap_switch',[.291,.146,.020],[.006,.008,.005]),('charge_port',[.266,.114,.019],[.009,.007,.004])]:
  c=D['components'][id];r=empty(id,c['name'],c['zone'],pos,[.06,-.035,.07]);cube(id,'Proposed '+c['name'],size,(0,0,0),black if id!='charge_port' else metal,r)
 # Internal pin geometry is used only for new purpose-built boards. Imported pin maps remain unresolved.
 bpy.context.view_layer.update()
@@ -219,6 +173,7 @@ def bbox(id):
  pts=[o.matrix_world@Vector(v) for o in geom[id] for v in o.bound_box]
  return [min(p[i] for p in pts) for i in range(3)],[max(p[i] for p in pts) for i in range(3)]
 for id,c in D['components'].items():
+ if c.get('virtualOnly'):continue
  lo,hi=bbox(id);c['positionMm']=[round(v*1000,4) for v in parts[id].location];c['dimensionsMm']=[round((b-a)*1000,4) for a,b in zip(lo,hi)];c['rotationRadians']=list(parts[id].rotation_euler);c['source']=assets.get(id,{}).get('source','Proposed custom geometry; procurement / board layout pending')
  # Never invent an electrical identity for unlabelled imported copper. Candidates retained separately.
  if c.get('asset'):
@@ -229,21 +184,11 @@ for id,c in D['components'].items():
    if any(s in ob.name.lower() for s in ['pin','contact','trou','header','pad']):
     p=sum((ob.matrix_world@Vector(v) for v in ob.bound_box),Vector())/8;candidates.append(dict(mesh=ob.name,positionMm=[round(v*1000,3) for v in p]))
   c['contactCandidates']=candidates
-  if id=='pi':
-   # Outer row on the verified Pi 40-pin header. Positions are extracted
-   # from the three identified CAD pin solids and checked against the 2.54 mm pitch.
-   for pin,(number,solid) in {'GND':(6,'OBJ3817'),'GPIO14_TX':(8,'OBJ3815'),'GPIO15_RX':(10,'OBJ3813')}.items():
-    contact=next((ob for ob in geom[id] if ob.name==f'{id} · {solid}'),None)
-    if contact is None:continue
-    points=[contact.matrix_world@Vector(v) for v in contact.bound_box]
-    tip=[sum(p[0] for p in points)/8,sum(p[1] for p in points)/8,max(p[2] for p in points)]
-    c['pins'][pin]['physical']=dict(positionMm=[round(v*1000,5) for v in tip],verified=False,headerPin=number,basis='Raspberry Pi 40-pin header documentation and matching STEP pin geometry')
-   c['terminalStatus']='Ground and UART mapped to Pi header pins 6, 8 and 10 in CAD. USB-C, CSI and microSD routing remain open.'
   # The STEP source explicitly models the actuator leads. This maps cable geometry,
   # while actual voltage, current and optical ratings still require qualification.
   lead_ends={
    'laser':{'PLUS':(-1.35,4,-10.2668),'MINUS':(1.35,4,-10.2668)},
-   'motor':{'PLUS':(.625,-10.9912,.101),'MINUS':(-.625,-10.9912,.101)},
+   'haptic_motor':{'PLUS':(.625,-10.9912,.101),'MINUS':(-.625,-10.9912,.101)},
   }.get(id)
   if lead_ends:
    holder,center=cad_frames[id]
@@ -257,7 +202,7 @@ for id,c in D['components'].items():
   mapped_lead=None
   if id.startswith('q_'):
    mapped_lead={'G':(-.00095,-.001,.00010),'S':(.00095,-.001,.00010),'D':(0,.001,.00010)}[pin]
-  elif id.startswith(('rg_','rpd_','pull_','d_','tof_')) and len(c['pins'])==2:
+  elif id.startswith(('rg_','rpd_','pull_','d_')) and len(c['pins'])==2:
    mapped_lead=([-.00065,.00065][j],0,.000325)
   if mapped_lead:
    local=Vector(mapped_lead)
@@ -295,22 +240,22 @@ for n in D['nets']:
    color=n['category'];h=D['colors'][color].lstrip('#');rgb=[int(h[i:i+2],16)/255 for i in [0,2,4]]
    tube(rid,[[v/1000 for v in p] for p in pts],route['radiusMm']/1000,material('Wire '+color,rgb),footwiregroup if D['components'][root['component']]['zone']=='strap' else wiregroup,n['id'])
   routing.append(route)
-# Ribbon endpoints likewise remain blocked, instead of a fictitious cable through a board.
+# Wireless links have no harness endpoints.
 (OUT/'routing.json').write_text(json.dumps(routing,indent=2))
 # Group-level enclosure fit and conservative AABB collision checks.
 bpy.context.view_layer.update()
 boxes={id:bbox(id) for id in parts if geom[id] and not id.endswith('harness')}
 collisions=[]
-ids=list(D['components'])
+ids=[id for id in D['components'] if id in boxes]
 for i,a in enumerate(ids):
  for b in ids[i+1:]:
   if (D['components'][a]['zone']=='strap')!=(D['components'][b]['zone']=='strap'):continue
   aa,ab=boxes[a];ba,bb=boxes[b];over=[min(ab[k],bb[k])-max(aa[k],ba[k]) for k in range(3)]
   if min(over)>0.0001:collisions.append(dict(a=a,b=b,overlapMm=[round(v*1000,4) for v in over],method='AABB candidate, not mesh intersection proof'))
 fits=[]
-for id,hid,inner in [('pi','ai_shell',[.068,.103,.032]),('s3','control_shell',[.060,.126,.038]),('c3','strap_shell',[.058,.058,.028]),('battery','strap_shell',[.058,.058,.028])]:
+for id,hid,inner in [('cane_mcu','control_shell',[.060,.126,.038]),('strap_mcu','strap_shell',[.058,.058,.028]),('strap_battery','strap_shell',[.058,.058,.028])]:
  lo,hi=boxes[id];dims=[hi[k]-lo[k] for k in range(3)];fits.append(dict(component=id,housing=hid,componentMm=[v*1000 for v in dims],innerEnvelopeMm=[v*1000 for v in inner],dimensionFit=all(a<=b for a,b in zip(dims,inner)),note='Envelope-only check; mounting, cable access and structural tests still required'))
-mechanical=dict(sourceScaleMetersPerUnit=.22,scaleStatus='Provisional calibration; no dimensioned original supplied',collisions=collisions,envelopeChecks=fits,terminalPolicy='Imported CAD has no verified pin-to-pad map. No arbitrary endpoint substitution.',limitations=['AABB tests may overreport interlocking geometry and do not establish clearance','Wires not collision-cleared; unmapped routes blocked','Lens variant and optical-axis calibration pending','No load-bearing analysis, thermal simulation or human-fit study'])
+mechanical=dict(sourceScaleMetersPerUnit=.22,scaleStatus='Provisional calibration; no dimensioned original supplied',collisions=collisions,envelopeChecks=fits,terminalPolicy='Imported CAD has no verified pin-to-pad map. No arbitrary endpoint substitution.',limitations=['AABB tests may overreport interlocking geometry and do not establish clearance','Wires not collision-cleared; unmapped routes blocked','Phone and mount deferred; laser alignment and optical qualification pending','No load-bearing analysis, thermal simulation or human-fit study'])
 (OUT/'mechanical-validation.json').write_text(json.dumps(mechanical,indent=2))
 (OUT/'netlist.json').write_text(json.dumps(D,indent=2))
 manifest={}
@@ -351,7 +296,7 @@ for harness in [wiregroup,footwiregroup]:
    setattr(curve,prop,True);curve.keyframe_insert(data_path=prop,frame=2)
 scene.frame_set(1);scene.frame_end=100
 bpy.ops.object.select_all(action='DESELECT')
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'hardware/cad/assemblies/EKAN-engineering.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'hardware/cad/assemblies/ekan-assembly.blend'),compress=True)
 # Convert wire curves for glTF after saving the untouched curve-based master.
 bpy.ops.object.select_all(action='DESELECT')
 for ob in list(bpy.context.scene.objects):
@@ -368,15 +313,8 @@ for id,objects in list(geom.items()):
   bpy.ops.object.select_all(action='DESELECT')
   for ob in objects:ob.select_set(True)
   bpy.context.view_layer.objects.active=objects[0];bpy.ops.object.join();bpy.context.object.name=id+' · '+bpy.context.object.data.materials[0].name
-  joined=bpy.context.object
-  if id=='pi' and len(joined.data.polygons)>25000:
-   weld=joined.modifiers.new('Weld identical tessellation vertices','WELD');weld.merge_threshold=.0000001
-   bpy.ops.object.modifier_apply(modifier=weld.name)
-   simplify=joined.modifiers.new('Web display tessellation','DECIMATE');simplify.ratio=.55
-   bpy.ops.object.modifier_apply(modifier=simplify.name)
-
 # Export all high-detail electronics once, as a GLB with stable identifiers and no animation tracks.
 # Clear animations so the viewer alone owns interpolation from manifest positions.
 for ob in bpy.context.scene.objects:ob.animation_data_clear()
-bpy.ops.export_scene.gltf(filepath=str(OUT/'EKAN-engineering.glb'),export_format='GLB',export_extras=True,export_animations=False,export_cameras=False,export_lights=False)
+bpy.ops.export_scene.gltf(filepath=str(OUT/'ekan-assembly.glb'),export_format='GLB',export_extras=True,export_animations=False,export_cameras=False,export_lights=False)
 print('EKAN_BUILD_COMPLETE',len(parts),'assemblies;',len(collisions),'collision candidates;',sum(bool(r['pointsMm']) for r in routing),'of',len(routing),'physical routes')

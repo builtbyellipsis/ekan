@@ -57,7 +57,25 @@
           "kind": "input",
           "physical": null
         }
-      }
+      },
+      "positionMm": [
+        0.0,
+        775.0,
+        31.0
+      ],
+      "dimensionsMm": [
+        17.8032,
+        4.2,
+        24.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "esp32-c3-supermini.step",
+      "terminalStatus": "Unmapped supplier CAD: routes withheld until pad identities are verified",
+      "contactCandidates": []
     },
     "strap_mcu": {
       "id": "strap_mcu",
@@ -86,7 +104,25 @@
           "kind": "output",
           "physical": null
         }
-      }
+      },
+      "positionMm": [
+        255.0,
+        156.0,
+        25.0
+      ],
+      "dimensionsMm": [
+        17.8032,
+        24.0,
+        4.2
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "esp32-c3-supermini.step",
+      "terminalStatus": "Unmapped supplier CAD: routes withheld until pad identities are verified",
+      "contactCandidates": []
     },
     "strap_imu": {
       "id": "strap_imu",
@@ -115,7 +151,90 @@
           "kind": "input",
           "physical": null
         }
-      }
+      },
+      "positionMm": [
+        278.0,
+        130.0,
+        25.0
+      ],
+      "dimensionsMm": [
+        21.0,
+        16.0,
+        3.8003
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "mpu6050-gy521.step",
+      "terminalStatus": "Unmapped supplier CAD: routes withheld until pad identities are verified",
+      "contactCandidates": [
+        {
+          "mesh": "strap_imu \u00b7 trou1",
+          "positionMm": [
+            269.11,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou002",
+          "positionMm": [
+            271.65,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou003",
+          "positionMm": [
+            274.19,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou004",
+          "positionMm": [
+            276.73,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou005",
+          "positionMm": [
+            279.27,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou006",
+          "positionMm": [
+            281.81,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou007",
+          "positionMm": [
+            284.35,
+            123.1,
+            24.0
+          ]
+        },
+        {
+          "mesh": "strap_imu \u00b7 trou008",
+          "positionMm": [
+            286.89,
+            123.1,
+            24.0
+          ]
+        }
+      ]
     },
     "cane_power": {
       "id": "cane_power",
@@ -134,7 +253,25 @@
           "kind": "ground",
           "physical": null
         }
-      }
+      },
+      "positionMm": [
+        0.0,
+        430.0,
+        -34.0
+      ],
+      "dimensionsMm": [
+        67.46,
+        145.2575,
+        16.8045
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "power-bank.step",
+      "terminalStatus": "Unmapped supplier CAD: routes withheld until pad identities are verified",
+      "contactCandidates": []
     },
     "cane_protection": {
       "id": "cane_protection",
@@ -146,19 +283,60 @@
         "IN": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -13.27,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "MCU_OUT": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -12.0,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -10.73,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -12.0,
+        513.0,
+        -32.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "cue_supply": {
       "id": "cue_supply",
@@ -170,29 +348,86 @@
         "IN": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -7.54,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "LASER": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -6.27,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "HAPTIC": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -5.0,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "BUZZER": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -3.73,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -2.46,
+              510.50001,
+              -30.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -5.0,
+        513.0,
+        -32.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "strap_battery": {
       "id": "strap_battery",
@@ -204,14 +439,47 @@
         "PLUS": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              265.365,
+              140.50001,
+              7.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "MINUS": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              266.635,
+              140.50001,
+              7.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        266.0,
+        143.0,
+        6.0
+      ],
+      "dimensionsMm": [
+        40.0,
+        25.0,
+        5.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "strap_charger": {
       "id": "strap_charger",
@@ -223,19 +491,60 @@
         "IN": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              236.73001,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "BAT": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              238.00001,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              239.27,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        238.0,
+        123.0,
+        19.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "strap_reg": {
       "id": "strap_reg",
@@ -247,19 +556,60 @@
         "IN": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              243.73001,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "OUT": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              245.0,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              246.27,
+              120.50001,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        245.0,
+        123.0,
+        19.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "strap_switch": {
       "id": "strap_switch",
@@ -271,14 +621,47 @@
         "IN": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              290.36501,
+              143.5,
+              21.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "OUT": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              291.63501,
+              143.5,
+              21.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        291.0,
+        146.0,
+        20.0
+      ],
+      "dimensionsMm": [
+        6.0,
+        8.0,
+        5.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "charge_port": {
       "id": "charge_port",
@@ -290,14 +673,47 @@
         "OUT": {
           "voltage": null,
           "kind": "power_out",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              265.365,
+              111.5,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              266.635,
+              111.5,
+              20.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        266.0,
+        114.0,
+        19.0
+      ],
+      "dimensionsMm": [
+        9.0,
+        7.0,
+        4.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "laser": {
       "id": "laser",
@@ -309,14 +725,48 @@
         "PLUS": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -37.35,
+              682.6334,
+              39.0
+            ],
+            "verified": false,
+            "basis": "STEP lead color and terminal geometry; electrical rating unverified"
+          }
         },
         "MINUS": {
           "voltage": null,
           "kind": "load_return",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -34.65,
+              682.6334,
+              39.0
+            ],
+            "verified": false,
+            "basis": "STEP lead color and terminal geometry; electrical rating unverified"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -36.0,
+        660.0,
+        35.0
+      ],
+      "dimensionsMm": [
+        12.0,
+        45.2669,
+        12.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "line-laser.step",
+      "terminalStatus": "CAD lead endpoints located by color. Confirm polarity and electrical rating on the actual module.",
+      "contactCandidates": []
     },
     "driver_laser": {
       "id": "driver_laser",
@@ -328,19 +778,60 @@
         "CONTROL": {
           "voltage": null,
           "kind": "input",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -18.27,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "LOAD": {
           "voltage": null,
           "kind": "load_return",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -17.0,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -15.73,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -17.0,
+        706.0,
+        35.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "haptic_motor": {
       "id": "haptic_motor",
@@ -352,14 +843,48 @@
         "PLUS": {
           "voltage": null,
           "kind": "power_in",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              10.625,
+              889.24903,
+              -5.99065
+            ],
+            "verified": false,
+            "basis": "STEP lead color and terminal geometry; electrical rating unverified"
+          }
         },
         "MINUS": {
           "voltage": null,
           "kind": "load_return",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              9.375,
+              889.24903,
+              -5.99065
+            ],
+            "verified": false,
+            "basis": "STEP lead color and terminal geometry; electrical rating unverified"
+          }
         }
-      }
+      },
+      "positionMm": [
+        10.0,
+        888.0,
+        2.0
+      ],
+      "dimensionsMm": [
+        10.0,
+        2.7,
+        15.9814
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "coin-vibration-motor.step",
+      "terminalStatus": "CAD lead endpoints located by color. Confirm polarity and electrical rating on the actual module.",
+      "contactCandidates": []
     },
     "driver_haptic_motor": {
       "id": "driver_haptic_motor",
@@ -371,19 +896,60 @@
         "CONTROL": {
           "voltage": null,
           "kind": "input",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -12.27,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "LOAD": {
           "voltage": null,
           "kind": "load_return",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -11.0,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -9.73,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -11.0,
+        706.0,
+        35.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "motor_protection": {
       "id": "motor_protection",
@@ -395,14 +961,47 @@
         "SUPPLY": {
           "voltage": null,
           "kind": "passive",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -5.635,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "RETURN": {
           "voltage": null,
           "kind": "passive",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -4.365,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        -5.0,
+        706.0,
+        35.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "buzzer": {
       "id": "buzzer",
@@ -421,7 +1020,25 @@
           "kind": "load_return",
           "physical": null
         }
-      }
+      },
+      "positionMm": [
+        19.0,
+        730.0,
+        53.0
+      ],
+      "dimensionsMm": [
+        11.9984,
+        11.9969,
+        13.5
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "active-buzzer.step",
+      "terminalStatus": "Unmapped supplier CAD: routes withheld until pad identities are verified",
+      "contactCandidates": []
     },
     "driver_buzzer": {
       "id": "driver_buzzer",
@@ -433,19 +1050,60 @@
         "CONTROL": {
           "voltage": null,
           "kind": "input",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              -0.27,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "LOAD": {
           "voltage": null,
           "kind": "load_return",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              1.0,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              2.27,
+              703.50003,
+              36.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        1.0,
+        706.0,
+        35.0
+      ],
+      "dimensionsMm": [
+        5.0,
+        5.0,
+        1.9
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "cue_button": {
       "id": "cue_button",
@@ -457,14 +1115,47 @@
         "SIGNAL": {
           "voltage": null,
           "kind": "signal",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              61.365,
+              904.50001,
+              6.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              62.635,
+              904.50001,
+              6.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        62.0,
+        907.0,
+        5.0
+      ],
+      "dimensionsMm": [
+        8.0,
+        10.0,
+        8.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     },
     "sos_button": {
       "id": "sos_button",
@@ -476,14 +1167,47 @@
         "SIGNAL": {
           "voltage": null,
           "kind": "signal",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              91.365,
+              904.50001,
+              6.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         },
         "GND": {
           "voltage": null,
           "kind": "ground",
-          "physical": null
+          "physical": {
+            "positionMm": [
+              92.635,
+              904.50001,
+              6.5
+            ],
+            "verified": false,
+            "basis": "Proposed carrier solder land; PCB layout pending"
+          }
         }
-      }
+      },
+      "positionMm": [
+        92.0,
+        907.0,
+        5.0
+      ],
+      "dimensionsMm": [
+        8.0,
+        10.0,
+        8.0
+      ],
+      "rotationRadians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "Proposed custom geometry; procurement / board layout pending",
+      "terminalStatus": "Proposed custom solder lands; layout review pending"
     }
   },
   "nets": [
