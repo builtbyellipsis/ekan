@@ -1,6 +1,6 @@
 {
   "motor": {
-    "source": "Microdrive Haptic Motor (1).STEP",
+    "source": "coin-vibration-motor.step",
     "min": [
       -5,
       -10.991229182759271,
@@ -20,7 +20,7 @@
     "meshes": 3
   },
   "c3": {
-    "source": "ESP32-C3 supermini v5 (1).step",
+    "source": "esp32-c3-supermini.step",
     "min": [
       -28.8305831467846,
       3.0999999999999996,
@@ -39,28 +39,8 @@
     "triangles": 17366,
     "meshes": 61
   },
-  "tof": {
-    "source": "TOF Sensor VL53L5CX (1).step",
-    "min": [
-      -12.5,
-      -5.3000000000000025,
-      -2.075
-    ],
-    "max": [
-      12.5,
-      5.299999999999999,
-      8.575
-    ],
-    "dimensionsMm": [
-      25,
-      10.600000000000001,
-      10.649999999999999
-    ],
-    "triangles": 7872,
-    "meshes": 1
-  },
   "imu": {
-    "source": "GY-521_MPU6050 Accelerometer (1).step",
+    "source": "mpu6050-gy521.step",
     "min": [
       -10.5,
       -8,
@@ -80,7 +60,7 @@
     "meshes": 60
   },
   "laser": {
-    "source": "Line Laser (1).step",
+    "source": "line-laser.step",
     "min": [
       -6,
       -6,
@@ -99,48 +79,8 @@
     "triangles": 6104,
     "meshes": 6
   },
-  "s3": {
-    "source": "ESP32-S3-N16R8_GOOUUU_TECH (1).step",
-    "min": [
-      22.2595,
-      -95.19,
-      -8.595999999999997
-    ],
-    "max": [
-      50.2625,
-      -27.299999999999997,
-      4.9222
-    ],
-    "dimensionsMm": [
-      28.003000000000004,
-      67.89,
-      13.518199999999997
-    ],
-    "triangles": 130142,
-    "meshes": 645
-  },
-  "camera": {
-    "source": "Camera Moudule 3 v8 (1).step",
-    "min": [
-      -12.5,
-      -13.561999999999996,
-      -4.82
-    ],
-    "max": [
-      12.5000000000022,
-      14.5,
-      6.52634947283108
-    ],
-    "dimensionsMm": [
-      25.0000000000022,
-      28.061999999999998,
-      11.34634947283108
-    ],
-    "triangles": 7997,
-    "meshes": 32
-  },
   "power": {
-    "source": "Powerbank (2).stp",
+    "source": "power-bank.step",
     "min": [
       -33.458936970067356,
       -73.98865650750977,
@@ -160,7 +100,7 @@
     "meshes": 21
   },
   "buzzer": {
-    "source": "Active_Buzzer (2).step",
+    "source": "active-buzzer.step",
     "min": [
       -6,
       -5.996917297204128,
@@ -178,26 +118,5 @@
     ],
     "triangles": 810,
     "meshes": 1
-  },
-  "pi": {
-    "source": "rpi-5b_with_graphics.step",
-    "min": [
-      -0.4500000000000002,
-      -1.6303500000000004,
-      -1.449999965668
-    ],
-    "max": [
-      88.05,
-      56.0,
-      17.525999992034002
-    ],
-    "dimensionsMm": [
-      88.5,
-      57.63035,
-      18.975999957702
-    ],
-    "triangles": 1503576,
-    "meshes": 3489,
-    "converter": "Native OpenCascade STEPCAFControl; 0.08mm deflection, 0.35rad angle"
   }
 }
