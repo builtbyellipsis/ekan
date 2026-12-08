@@ -40,3 +40,7 @@ See [Vercel Git settings](https://vercel.com/docs/project-configuration/git-sett
 ## Team migration
 
 Follow [CONTRIBUTING.md](../../CONTRIBUTING.md) to merge the new main into existing feature branches. Use the movement map when resolving file conflicts. Keep shared main protected and merge commits available.
+
+## GitHub Actions activation
+
+GitHub rejected writes to `.github/workflows/` because the current CLI credential lacks the `workflow` scope. The review branch contains the tested workflow definition as [validation.workflow.yml](validation.workflow.yml). Before merging, use an approved workflow-capable credential or the GitHub web editor to add that exact file at `.github/workflows/validation.yml` on the migration branch and remove the review copy. Confirm both Actions jobs pass on the draft PR. The local implementation contains the workflow at its active path.
