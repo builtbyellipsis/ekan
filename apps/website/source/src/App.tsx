@@ -4,7 +4,7 @@ import { CaneViewer, ViewerHandle } from './experience/CaneViewer';
 import { features, featureLabels, milestones, problemCopy, team } from './experience/content';
 import { loadModelData, ModelData, partName } from './experience/modelData';
 import { VideoStory } from './experience/VideoStory';
-import pricing from './experience/pricing.json';
+import pricing from './.generated/pricing.json';
 
 type Page = 'overview' | 'problem' | 'features' | 'inside-ekan' | 'roadmap' | 'team';
 const tabs: { id: Page; label: string }[] = [

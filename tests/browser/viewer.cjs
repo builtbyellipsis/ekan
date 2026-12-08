@@ -1,7 +1,10 @@
-const {chromium}=require('@playwright/test');
+const {chromium}=require('node:module').createRequire(require('node:path').resolve(__dirname, '../../apps/engineering-viewer/package.json'))('@playwright/test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
+const path=require('node:path');
+const artifacts=process.env.EKAN_ARTIFACTS || path.resolve(__dirname,'../../.artifacts/viewer');
 (async()=>{
+ await fs.mkdir(artifacts,{recursive:true});
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});const errors=[];const failures=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)failures.push(r.url()+' '+r.status());});
@@ -30,7 +33,7 @@ const fs=require('node:fs/promises');
   await page.waitForTimeout(150);
   assert(await page.evaluate(()=>__EKAN__.parts.get('foot_harness').visible));
   await page.getByRole('button',{name:'Explode',exact:true}).click();await page.waitForFunction(()=>!__EKAN__.parts.get('foot_harness').visible);
-  await page.screenshot({path:'docs/strap-view.png'});
+  await page.screenshot({path:path.join(artifacts,'strap-view.png')});
   await page.getByRole('button',{name:'Cane assembly',exact:true}).click();await page.getByRole('button',{name:'Reset view',exact:true}).click();
   for(let i=1;i<=6;i++){
    await page.getByRole('combobox',{name:'Feature',exact:true}).selectOption(String(i));assert.equal(await page.evaluate(()=>__EKAN__.state.feature),i);assert(await page.locator('#feature-detail').isVisible());
@@ -40,8 +43,8 @@ const fs=require('node:fs/promises');
   await page.getByRole('button',{name:'Reset view',exact:true}).click();
   await page.getByRole('checkbox',{name:'Transparent shells',exact:true}).check();
   await page.getByRole('combobox',{name:'Section',exact:true}).selectOption('ai');await page.locator('[data-part="pi"]').click();
-  await page.waitForTimeout(200);await page.screenshot({path:'docs/ai-inspection.png'});
-  await page.getByRole('button',{name:'Reset view',exact:true}).click();await page.screenshot({path:'docs/cane-assembly.png'});
+  await page.waitForTimeout(200);await page.screenshot({path:path.join(artifacts,'ai-inspection.png')});
+  await page.getByRole('button',{name:'Reset view',exact:true}).click();await page.screenshot({path:path.join(artifacts,'cane-assembly.png')});
   // Real animation path and continuous slider, including reassembly and harness hiding.
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.locator('#explosion').fill('50');await page.locator('#explosion').dispatchEvent('input');await page.waitForFunction(()=>__EKAN__.state.amount>0&&__EKAN__.state.amount<.5);
@@ -50,11 +53,11 @@ const fs=require('node:fs/promises');
   await page.getByRole('button',{name:'Side',exact:true}).click();
   await page.getByRole('button',{name:'Top',exact:true}).click();
   await page.getByRole('button',{name:'Isometric',exact:true}).click();
-  await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/mobile-view.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(artifacts,'mobile-view.png'),fullPage:true});
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert(!overflow,'Mobile horizontal overflow');
   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
   const render=await page.evaluate(()=>({calls:__EKAN__.renderer.info.render.calls,triangles:__EKAN__.renderer.info.render.triangles}));
   const result={status:'pass',counts,render,consoleErrors:errors,failedRequests:failures,checks:['GLB and metadata loading','Assembled and fully exploded transforms','Component and net inspection','Circuit terminal → 3D selection','Independent strap mode','Harness hidden during explosion','All six feature explanations','Tilt interaction','Preset and reset controls','Mobile layout without horizontal overflow'],limitations:['Headless Chromium with software WebGL; not a hardware GPU performance benchmark','No hardware pinout, clinical, thermal, collision-free routing or power-capacity certification']};
-  await fs.writeFile('docs/browser-validation.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+  await fs.writeFile(path.join(artifacts,'browser-validation.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

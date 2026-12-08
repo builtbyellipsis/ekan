@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const dir=new URL('../public/engineering/',import.meta.url);
+const dir=new URL('../../packages/engineering-data/',import.meta.url);
 const read=async n=>JSON.parse(await readFile(new URL(n,dir),'utf8'));
 const [d,routes,assembly,mechanical]=await Promise.all(['netlist.json','routing.json','assembly.json','mechanical-validation.json'].map(read));
 const checks=[];const check=(name,fn)=>{fn();checks.push({name,result:'pass'});};
@@ -51,5 +51,7 @@ check('Pi UART and signal ground are located on the documented GPIO header',()=>
 
 const unresolved=routes.filter(r=>!r.pointsMm.length);
 const report={status:'PROPOSED — NOT ENGINEERING RELEASE',netlistSha256:createHash('sha256').update(await readFile(new URL('netlist.json',dir))).digest('hex'),checks,counts:{components:Object.keys(d.components).length,nets:d.nets.length,branches:routes.length,proposedRoutes:routes.length-unresolved.length,blockedRoutes:unresolved.length,collisionCandidates:mechanical.collisions.length},releaseBlockers:d.releaseBlockers,unresolvedRoutes:unresolved.map(r=>r.id),scope:'Passing checks establish logical consistency only, not verified pin identities, adequate power, collision-free routing, PCB correctness, firmware reliability or clinical efficacy.'};
-await writeFile(new URL('electrical-validation.json',dir),JSON.stringify(report,null,2)+'\n');
+const serialized = JSON.stringify(report, null, 2) + '\n';
+if (process.argv.includes('--write')) await writeFile(new URL('electrical-validation.json',dir), serialized);
+else assert.equal(await readFile(new URL('electrical-validation.json',dir), 'utf8'), serialized, 'Electrical validation report is stale. Re-run with --write after reviewing generation changes.');
 console.log(JSON.stringify({checks:checks.length,status:report.status,...report.counts},null,2));

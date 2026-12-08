@@ -1,13 +1,13 @@
 """Reproducible Blender master and web export. Run with blender --background --python."""
 import bpy, math, json, gzip, pathlib, hashlib
 from mathutils import Vector, Matrix
-ROOT=pathlib.Path(__file__).resolve().parent.parent
-OUT=ROOT/'public/engineering';OUT.mkdir(exist_ok=True)
-D=json.loads((OUT/'netlist.json').read_text()); INV=json.loads((ROOT/'engineering/cad-inventory.json').read_text())
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+OUT=ROOT/'packages/engineering-data';OUT.mkdir(exist_ok=True)
+D=json.loads((OUT/'netlist.json').read_text()); INV=json.loads((ROOT/'hardware/cad/cad-inventory.json').read_text())
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.length_unit='MILLIMETERS'
-bpy.ops.import_scene.gltf(filepath=str(ROOT/'public/EKAN.glb'))
-backup=ROOT/'backups/EKAN-original-import.blend'
+bpy.ops.import_scene.gltf(filepath=str(ROOT/'hardware/cad/exports/EKAN.glb'))
+backup=ROOT/'hardware/cad/assemblies/EKAN-original-import.blend'
 backup.parent.mkdir(exist_ok=True)
 if not backup.exists():
  bpy.ops.wm.save_as_mainfile(filepath=str(backup))
@@ -75,7 +75,7 @@ placements={
  'foot_imu':([.278,.130,.025],[0,0,0],[.07,.015,.065])}
 def importcad(id,asset):
  pos,rot,exp=placements[id];c=D['components'][id];root=empty(id,c['name'],c['zone'],pos,exp)
- dat=json.load(gzip.open(ROOT/('engineering/cad/'+asset+'.json.gz'),'rt'));info=INV[asset];center=[(a+b)/2 for a,b in zip(info['min'],info['max'])]
+ dat=json.load(gzip.open(ROOT/('hardware/cad/tessellation/'+asset+'.json.gz'),'rt'));info=INV[asset];center=[(a+b)/2 for a,b in zip(info['min'],info['max'])]
  holder=bpy.data.objects.new(id+'_CAD_mm',None);bpy.context.collection.objects.link(holder);holder.parent=root;holder.rotation_euler=rot
  cad_frames[id]=(holder,center)
  # Mesh coords converted from mm directly; retaining native dimensions.
@@ -319,7 +319,7 @@ for id,ob in parts.items():
  manifest[id]=dict(id=id,name=ob.get('name',ob.name),zone=ob.get('zone',''),shell=bool(ob.get('shell',False)),assembledPosition=list(ob.location),explodeOffset=list(ob.get('explodeOffset',[0,0,0])),source=ob.get('source','Existing GLB structure' if id in keep.values() else 'Proposed geometry'),boundsMeters=boxes.get(id))
 (OUT/'assembly.json').write_text(json.dumps(manifest,indent=2))
 # Master contains full CAD tessellation, metadata and exact proposed wire curves.
-scene=bpy.context.scene;scene['engineeringStatus']='Unreleased virtual engineering prototype — see public/engineering validation reports';scene['netlistSHA256']=hashlib.sha256((OUT/'netlist.json').read_bytes()).hexdigest();scene['netlistSource']='public/engineering/netlist.json';scene['sourceGLB']='public/EKAN.glb';scene['sourceScaleStatus']=mechanical['scaleStatus']
+scene=bpy.context.scene;scene['engineeringStatus']='Unreleased virtual engineering prototype — see public/engineering validation reports';scene['netlistSHA256']=hashlib.sha256((OUT/'netlist.json').read_bytes()).hexdigest();scene['netlistSource']='packages/engineering-data/netlist.json';scene['sourceGLB']='hardware/cad/exports/EKAN.glb';scene['sourceScaleStatus']=mechanical['scaleStatus']
 # Restore conventional Blender Z-up through a shared datum; children retain documented Y-up interop coordinates.
 datum=bpy.data.objects.new('EngineeringDatum',None);bpy.context.collection.objects.link(datum);datum.rotation_euler.x=math.pi/2
 for ob in list(bpy.context.scene.objects):
@@ -351,7 +351,7 @@ for harness in [wiregroup,footwiregroup]:
    setattr(curve,prop,True);curve.keyframe_insert(data_path=prop,frame=2)
 scene.frame_set(1);scene.frame_end=100
 bpy.ops.object.select_all(action='DESELECT')
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'engineering/EKAN-engineering.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'hardware/cad/assemblies/EKAN-engineering.blend'),compress=True)
 # Convert wire curves for glTF after saving the untouched curve-based master.
 bpy.ops.object.select_all(action='DESELECT')
 for ob in list(bpy.context.scene.objects):

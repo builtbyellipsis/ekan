@@ -8,19 +8,19 @@ const assets = {
  camera:'Camera Moudule 3 v8 (1).step',pi:'rpi-5b_with_graphics.step',
  power:'Powerbank (2).stp',buzzer:'Active_Buzzer (2).step'
 };
-await mkdir('engineering/cad',{recursive:true});
-const occt=await occtImport({wasmBinary:await readFile('public/wasm/occt-import-js.wasm')});
-const report=JSON.parse(await readFile('engineering/cad-inventory.json','utf8').catch(()=>'{}'));
+await mkdir('../../hardware/cad/tessellation',{recursive:true});
+const occt=await occtImport({wasmBinary:await readFile('tools/wasm/occt-import-js.wasm')});
+const report=JSON.parse(await readFile('../../hardware/cad/cad-inventory.json','utf8').catch(()=>'{}'));
 const selected=process.argv.slice(2);
 for(const [id,source] of Object.entries(assets)) {
  if(selected.length&&!selected.includes(id))continue;
- const result=occt.ReadStepFile(await readFile('public/components/'+source),{linearUnit:'millimeter',linearDeflectionType:'bounding_box_ratio',linearDeflection:0.002,angularDeflection:0.35});
+ const result=occt.ReadStepFile(await readFile('../../hardware/cad/components/'+source),{linearUnit:'millimeter',linearDeflectionType:'bounding_box_ratio',linearDeflection:0.002,angularDeflection:0.35});
  if(!result.success||!result.meshes?.length) throw Error(source);
  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
  let triangles=0;
  const meshes=result.meshes.map(m=>{const p=m.attributes.position.array; for(let i=0;i<p.length;i++) {const a=i%3;min[a]=Math.min(min[a],p[i]);max[a]=Math.max(max[a],p[i]);} triangles+=m.index.array.length/3; return {name:m.name,color:m.color,positions:p,indices:m.index.array};});
  report[id]={source,min,max,dimensionsMm:max.map((v,i)=>v-min[i]),triangles,meshes:meshes.length};
- await writeFile('engineering/cad/'+id+'.json.gz',gzipSync(JSON.stringify({source,meshes})));
- await writeFile('engineering/cad-inventory.json',JSON.stringify(report,null,2));
+ await writeFile('../../hardware/cad/tessellation/'+id+'.json.gz',gzipSync(JSON.stringify({source,meshes})));
+ await writeFile('../../hardware/cad/cad-inventory.json',JSON.stringify(report,null,2));
  console.log(id,report[id]);
 }

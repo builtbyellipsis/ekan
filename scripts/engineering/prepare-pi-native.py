@@ -20,11 +20,11 @@ from OCP.TopExp import TopExp_Explorer
 from OCP.BRep import BRep_Tool
 from OCP.Quantity import Quantity_Color
 as_face = getattr(TopoDS, "Face_s", None) or TopoDS.Face
-R=pathlib.Path(__file__).resolve().parent.parent
+R=pathlib.Path(__file__).resolve().parents[2]
 source='rpi-5b_with_graphics.step';started=time.time()
 doc=TDocStd_Document(TCollection_ExtendedString('EKAN'))
 reader=STEPCAFControl_Reader();reader.SetColorMode(True);reader.SetNameMode(True)
-print('Native STEP read',flush=True);status=reader.ReadFile(str(R/'public/components'/source));print('Read status',status,'elapsed',time.time()-started,flush=True)
+print('Native STEP read',flush=True);status=reader.ReadFile(str(R/'hardware/cad/components'/source));print('Read status',status,'elapsed',time.time()-started,flush=True)
 assert reader.Transfer(doc),'STEP transfer failed'
 st=XCAFDoc_DocumentTool.ShapeTool_s(doc.Main());ct=XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
 roots=TDF_LabelSequence();st.GetFreeShapes(roots)
@@ -68,7 +68,7 @@ def walk(label,loc,inherited):
  if len(meshes)%100==0:print('Solids',len(meshes),'elapsed',round(time.time()-started),flush=True)
 for i in range(1,roots.Length()+1):walk(roots.Value(i),TopLoc_Location(),None)
 assert meshes
-path=R/'engineering/cad/pi.json.gz'
+path=R/'hardware/cad/tessellation/pi.json.gz'
 with gzip.open(path,'wt') as f:json.dump(dict(source=source,meshes=meshes),f,separators=(',',':'))
-inv=R/'engineering/cad-inventory.json';report=json.loads(inv.read_text());report['pi']=dict(source=source,min=lo,max=hi,dimensionsMm=[b-a for a,b in zip(lo,hi)],triangles=sum(len(m['indices'])//3 for m in meshes),meshes=len(meshes),converter='Native OpenCascade STEPCAFControl; 0.08mm deflection, 0.35rad angle')
+inv=R/'hardware/cad/cad-inventory.json';report=json.loads(inv.read_text());report['pi']=dict(source=source,min=lo,max=hi,dimensionsMm=[b-a for a,b in zip(lo,hi)],triangles=sum(len(m['indices'])//3 for m in meshes),meshes=len(meshes),converter='Native OpenCascade STEPCAFControl; 0.08mm deflection, 0.35rad angle')
 inv.write_text(json.dumps(report,indent=2));print('COMPLETE',report['pi'],'seconds',time.time()-started,flush=True)

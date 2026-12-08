@@ -1,6 +1,6 @@
 """Create the proposed system interconnect. No supplier pin mapping is inferred as verified."""
 import json,pathlib
-out=pathlib.Path('public/engineering');out.mkdir(exist_ok=True)
+out=pathlib.Path(__file__).resolve().parents[2]/'packages/engineering-data';out.mkdir(exist_ok=True)
 C={};N=[]
 def component(id,name,zone,purpose,pins,asset=None,**kw):
  C[id]=dict(id=id,name=name,zone=zone,purpose=purpose,asset=asset,pins={p:dict(voltage=v,kind=k,physical=None) for p,v,k in pins},**kw)

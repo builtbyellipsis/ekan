@@ -3,9 +3,9 @@ import { Color, SRGBColorSpace, Vector3 } from 'three';
 import occtImport from 'occt-import-js';
 import { hardwareAssets } from '../src/hardware-assets.js';
 
-const directory = new URL('../public/components/', import.meta.url);
+const directory = new URL('../../../hardware/cad/components/', import.meta.url);
 const occt = await occtImport({
-  wasmBinary: await readFile(new URL('../public/wasm/occt-import-js.wasm', import.meta.url))
+  wasmBinary: await readFile(new URL('./wasm/occt-import-js.wasm', import.meta.url))
 });
 
 for (const { source, file } of Object.values(hardwareAssets)) {
@@ -55,6 +55,6 @@ for (const { source, file } of Object.values(hardwareAssets)) {
     }
   }
 
-  await writeFile(new URL(file, directory), stl);
+  await writeFile(new URL(file, new URL('../../../hardware/cad/exports/', import.meta.url)), stl);
   console.log(`${source} → ${file} (${triangles} triangles)`);
 }

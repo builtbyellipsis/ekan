@@ -26,3 +26,16 @@ dist-ssr
 .venv-cad/
 __pycache__/
 *.blend1
+
+# Local build staging, test evidence and credentials
+.generated/
+.artifacts/
+.cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vercel/
+*.tmp
+*.tmp.glb
