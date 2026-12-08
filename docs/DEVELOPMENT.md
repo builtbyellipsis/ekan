@@ -34,4 +34,4 @@ npm run check
 
 Prepare CAD when STEP files change. The STL export covers the four current mesh deliverables. Generate after changes to the inventory, circuit definitions, or assembly source. Review regenerated files before committing. The validator checks schema, identities, price totals, BLE separation, geometry references, routing states, and source hashes. The repository check also verifies the protected deployment and local asset links.
 
-[GitHub Actions](../.github/workflows/) runs the website browser suite, engineering validation, and repository asset checks on pushes and pull requests. The website job publishes browser test evidence.
+[GitHub Actions](../.github/workflows/) runs the website browser suite, engineering validation, and repository asset checks on pull requests and pushes to `main`. The website job publishes its screenshots and test results.
