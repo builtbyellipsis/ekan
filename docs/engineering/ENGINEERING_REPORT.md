@@ -2,13 +2,13 @@
 
 Status: **virtual engineering proposal, not a verified electrical or mechanical release**.
 
-The original website and assets have been preserved in `backups/ekan-before-engineering-20261127.tar.gz`. No original `.blend` was supplied. `backups/EKAN-original-import.blend` is an untouched Blender import of the original GLB, not the unavailable authoring scene. Existing uncommitted source changes were included in the archive. Source STEP files and `public/EKAN.glb` remain untouched by this integration.
+The original website and assets have been preserved in the archived `backups/ekan-before-engineering-20261127.tar.gz` at the original canonical head. No original `.blend` was supplied. `hardware/cad/assemblies/EKAN-original-import.blend` is an untouched Blender import of the original GLB, not the unavailable authoring scene. Existing uncommitted source changes were included in the archive. Source STEP files and `hardware/cad/exports/EKAN.glb` remain untouched by this integration.
 
 The new Blender master is reconstructed from the original external structure and supplied detailed electronic CAD. It contains proposed new carriers, serviceable housings, a separate ankle assembly, electrical metadata and an explosion animation. It must not be mistaken for a production CAD drawing or a fabrication-ready PCB design.
 
 ## Geometry and identity
 
-`engineering/cad-inventory.json` measures source STEP geometry in millimetres. Those electronics are installed at 1:1 metric scale, with rotations and translations only. The previous viewer stretched components into illustrative envelopes; that path is archived in `src/legacy-main.js` and no longer used by the entry point.
+`hardware/cad/cad-inventory.json` measures source STEP geometry in millimetres. Those electronics are installed at 1:1 metric scale, with rotations and translations only. The previous viewer stretched components into illustrative envelopes; that path is available in `src/legacy-main.js` at the original canonical head and no longer used by the entry point.
 
 The original cane is approximately 4.2 illustrative units tall. The working calibration is **0.22 metres per source unit**, giving approximately 0.9 m overall height. It preserves the original proportions and does not enlarge the cane to fit boards. A dimensioned mechanical reference is still needed to establish real shaft diameter, wall thickness, grip size, fit and structural suitability. The old TP4056, MT3608, single cell, decorative wire meshes and C3 controller are archived in the original scene. They are excluded from the new cane architecture; the detailed C3 CAD is used in the ankle assembly.
 
@@ -34,7 +34,7 @@ The ankle concept uses a protected 1S 500mAh cell envelope, MCP73831 charger at 
 
 ## Pin assignments and wiring
 
-`public/engineering/netlist.json` is the shared interconnect source used for generated Blender routes, circuit diagram, component panels, feature membership and electrical validation. Rebuild the geometry after changing the netlist; `electrical-validation.json` stores the netlist hash for traceability. Changing logical endpoints cannot produce a physical route until both endpoint positions exist.
+`packages/engineering-data/netlist.json` is the shared interconnect source used for generated Blender routes, circuit diagram, component panels, feature membership and electrical validation. Rebuild the geometry after changing the netlist; `electrical-validation.json` stores the netlist hash for traceability. Changing logical endpoints cannot produce a physical route until both endpoint positions exist.
 
 | Function | Proposed S3 GPIO | Destination |
 | --- | --- | --- |
