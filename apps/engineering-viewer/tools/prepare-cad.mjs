@@ -9,7 +9,7 @@ const assets = {
  power:'Powerbank (2).stp',buzzer:'Active_Buzzer (2).step'
 };
 await mkdir('../../hardware/cad/tessellation',{recursive:true});
-const occt=await occtImport({wasmBinary:await readFile('tools/wasm/occt-import-js.wasm')});
+const occt=await occtImport({wasmBinary:await readFile(new URL('../node_modules/occt-import-js/dist/occt-import-js.wasm', import.meta.url))});
 const report=JSON.parse(await readFile('../../hardware/cad/cad-inventory.json','utf8').catch(()=>'{}'));
 const selected=process.argv.slice(2);
 for(const [id,source] of Object.entries(assets)) {

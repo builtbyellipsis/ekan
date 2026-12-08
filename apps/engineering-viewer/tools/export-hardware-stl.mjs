@@ -5,7 +5,7 @@ import { hardwareAssets } from '../src/hardware-assets.js';
 
 const directory = new URL('../../../hardware/cad/components/', import.meta.url);
 const occt = await occtImport({
-  wasmBinary: await readFile(new URL('./wasm/occt-import-js.wasm', import.meta.url))
+  wasmBinary: await readFile(new URL('../node_modules/occt-import-js/dist/occt-import-js.wasm', import.meta.url))
 });
 
 for (const { source, file } of Object.values(hardwareAssets)) {
