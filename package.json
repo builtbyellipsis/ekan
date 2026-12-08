@@ -1,0 +1,20 @@
+{
+  "name": "ekan",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix apps/engineering-viewer ci && npm --prefix apps/website/source ci",
+    "viewer:dev": "npm --prefix apps/engineering-viewer run dev --",
+    "viewer:build": "npm --prefix apps/engineering-viewer run build",
+    "viewer:browser": "npm --prefix apps/engineering-viewer run test:browser",
+    "website:dev": "npm --prefix apps/website/source run dev --",
+    "website:build": "npm --prefix apps/website/source run build",
+    "website:serve": "node scripts/serve-snapshot.cjs",
+    "cad:prepare": "npm --prefix apps/engineering-viewer run cad:prepare --",
+    "engineering:netlist": "npm --prefix apps/engineering-viewer run engineering:netlist",
+    "engineering:build": "npm --prefix apps/engineering-viewer run engineering:build",
+    "engineering:validate": "node tests/engineering/validate-engineering.mjs",
+    "engineering:check-copies": "node scripts/stage-assets.mjs check",
+    "snapshot:verify": "node scripts/verify-snapshot.mjs",
+    "website:browser": "node tests/browser/website.cjs"
+  }
+}

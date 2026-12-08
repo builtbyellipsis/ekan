@@ -1,0 +1,76 @@
+100644 blob 542beb9aa8705b80b3259b27ee2a803c47dce44d      80	.gitattributes
+100644 blob 70e8169fe85d9dad7a0cdb03e66d2b5678596319     287	.gitignore
+100644 blob 027530fd6e5cfb505a55330cff23ef82ab3526be 1868818	EKAN.PNG
+100644 blob f3a1a8430a0139f3d6760d6a7a6592e255b6aaef    5555	README.md
+100644 blob 6bf6d8d2045003f924f7402366d76ca2172dbd96 1075775	backups/EKAN-original-import.blend
+100644 blob 70cdf63c491f5a3999e87b11d9cc39a6407762c1 36027756	backups/ekan-before-engineering-20261127.tar.gz
+100644 blob f2ba7fa5ce464427458f6230339143756a62236c   14364	docs/ENGINEERING_REPORT.md
+100644 blob a2d64132f3222c6051214e263c7e273d1909fb15  230967	docs/ai-inspection.png
+100644 blob 3cec740bf39e6bef087ce32559364b6551f11bfd     804	docs/browser-validation.json
+100644 blob 9aa3b4797c8446fc78decaeb678ddae38c18e447  160921	docs/cane-assembly.png
+100644 blob 8616a9ee07dce5849cd99dab57c8b8eb7e5327ad  117009	docs/mobile-view.png
+100644 blob 32b99ac50dce1c1c04f5a32baa0a1d19a819fd95  104554	docs/strap-view.png
+100644 blob 2121b287e6ef8ce68156bb166818552959e5e7e1 16582731	engineering/EKAN-engineering.blend
+100644 blob a5f977b20bdb89c35eed39a2e70fea3a75561252    3427	engineering/cad-inventory.json
+100644 blob 55448d6f1d81fe911f36d529d5711eef992af829    7734	engineering/cad/buzzer.json.gz
+100644 blob 07fd205f9d1095e55909ca8b5ba43a8cc18a6ea6  152385	engineering/cad/c3.json.gz
+100644 blob 26239ff018efea161318f1259019904aa242f278   76835	engineering/cad/camera.json.gz
+100644 blob 38c0d352e5319b23d23abc02682cc6d1688c2c35  143353	engineering/cad/imu.json.gz
+100644 blob e602104b012eba174f3c676adcf066998a78d04d   59134	engineering/cad/laser.json.gz
+100644 blob 16f4557c5ab6018f3f0cdb72428194dc2cf5fc8f   16327	engineering/cad/motor.json.gz
+100644 blob a11d81d91227b9f7bbb40a170088a7fe6a758f10 8154194	engineering/cad/pi.json.gz
+100644 blob adf57916ea240d3f07f2cd028431d71687b9d5fc  610445	engineering/cad/power.json.gz
+100644 blob 682b0d3f860e903d147791bb9fc5633032005c9e 1059646	engineering/cad/s3.json.gz
+100644 blob 67adf2fcb0ad95e7fbb4385dcfbc60a10eb0423a  100282	engineering/cad/tof.json.gz
+100644 blob 97717f54366c63bff2f756390808b8d1abd61eb0     114	engineering/requirements-cad.txt
+100644 blob 5a06320dd57ba10427752ce664edea81f5a32a9c     345	index.html
+100644 blob 689d32edff2e1b2c07d77be621b676edcfd27e46  103986	package-lock.json
+100644 blob b8254ca9bde1ba2f21b6c72742eeb1a99cd5fde2    1006	package.json
+100644 blob 78b8282253010e1aee9e132fa5165c42da41c11e 3653664	public/EKAN.glb
+100644 blob 4777b1e3538a289d8ee831ff1cd532e6effc0bd3   67222	public/components/Active_Buzzer (2).step
+100644 blob f3225b05640378b9c14a114b4dbb41b30e356644 1775820	public/components/Camera Moudule 3 v8 (1).step
+100644 blob f1af2808b60d4d308a3cdf8d03a53809c9a8e400 1432298	public/components/ESP32-C3 supermini v5 (1).step
+100644 blob 76f25530d9dabd048f3ed522edb89f5430baa55a 8345723	public/components/ESP32-S3-N16R8_GOOUUU_TECH (1).step
+100644 blob 475bd499c25e8fe8c75e556746c9e02b1ef67867 5202671	public/components/GY-521_MPU6050 Accelerometer (1).step
+100644 blob e260b7fb48a7f26140aa6bf0e85679cb65a0d488  472285	public/components/Line Laser (1).step
+100644 blob 93554894363a3ab9aea877e43f41b5f6bc33cdbd   76417	public/components/Microdrive Haptic Motor (1).STEP
+100644 blob 2e2529ba1bcfa707c9c439d076d7e4da255c24f7 5915823	public/components/Powerbank (2).stp
+100644 blob dba895fc74ff00898e053ac915950974bd593313 2047409	public/components/TOF Sensor VL53L5CX (1).step
+100644 blob de06d58783b0a3e2602d59f8bed88d95a7f55152     134	public/components/rpi-5b_with_graphics.step
+100644 blob e84353ead7c10805a1598df66d364d67b2770932  868384	public/components/stl/esp32-c3-supermini.stl
+100644 blob 0dffc1b8892ccedd9d97310eae9d1ef0a8852968  909884	public/components/stl/gy-521-mpu6050.stl
+100644 blob a331404d2759d25eaa98956fb47c0f96670b46d3  305284	public/components/stl/line-laser.stl
+100644 blob a82ee45ba399dbac7d6670db54a760d1aea1c45b   87584	public/components/stl/microdrive-haptic-motor.stl
+100644 blob d2f8b120028d0589528fa36ca94308be87994f33  393684	public/components/stl/vl53l5cx.stl
+100644 blob d61c24628590e935ac6dfba5a514d6560d39fcdc 18715092	public/engineering/EKAN-engineering.glb
+100644 blob e4ccf47f9cc90025b361be847325dfcd2dac9a61   36869	public/engineering/assembly.json
+100644 blob c23c6d8415f4d3f4cf729c407320db0ca926a9da    4461	public/engineering/electrical-validation.json
+100644 blob 1b32e086aa67614903b74b507f7b537550d08cf9    2288	public/engineering/mechanical-validation.json
+100644 blob 285c5f09a7a08999b8e49e5bd4fed0b04ebcba99   87262	public/engineering/netlist.json
+100644 blob b4721a68c02a2334ef581669b0604bb6ef4ee109   47646	public/engineering/routing.json
+100644 blob 0906f9ca5ea46fa7481d645fa1fd380cba0428ad    9523	public/favicon.svg
+100644 blob e9522193d9f796a9748e9ad8c952a5df73c87db9    5031	public/icons.svg
+100644 blob 29458885e6b030850d352cff33ab0c22a7e36c35 7604031	public/wasm/occt-import-js.wasm
+100644 blob d95d5e3ed5f015a84c9bd5c391185d5e7074fa35   27610	scripts/build-engineering.py
+100644 blob a218a98b7e539ebe1df2542a1e59cd58a74447b6    1263	scripts/compress-engineering.mjs
+100644 blob 11b8c84394901b80637c0b4e46c795553a8bc0de   15098	scripts/design-netlist.py
+100644 blob 553c78d57fd92e429e3ea6a4607b34468fad1e93    2322	scripts/export-hardware-stl.mjs
+100644 blob 6f3c339e1f95901b267916db065b8e110f8965f4    1847	scripts/prepare-cad.mjs
+100644 blob 8ddfac63f75fc9dbcff927bbccf25680e5c0499d    3904	scripts/prepare-pi-native.py
+100644 blob e0595d5664cf20304ce22384d1c4deea79b33d67    6886	scripts/test-browser.cjs
+100644 blob 05050fa90c10fbee80eb4ef8608837591e456df6    6718	scripts/validate-engineering.mjs
+100644 blob 02251f4b956c55af2d76fd0788124d7eee2b45eb   13057	src/assets/hero.png
+100644 blob bebbfc143689593c7146248ae5057f3930c9d340     863	src/assets/javascript.svg
+100644 blob 5101b674df391399da71c767aa5c976426c9dc7a    8709	src/assets/vite.svg
+100644 blob 12bf115b81c84ff7ad77a9b0f5356028c160bd49     247	src/counter.js
+100644 blob 4d02e0b26fa93dc04f33c322fad8d4a321549a6c   29397	src/engineering-viewer.js
+100644 blob eb9e5d26e15662b047c0cdeda1b90451107cc95f   10045	src/engineering.css
+100644 blob 2fe55be91d8fb85e7d49f8a392e34e02528291de     754	src/hardware-assets.js
+100644 blob 8f88e14a03d8a8a0a134235768d1ec8c540a8e02    4402	src/hardware.js
+100644 blob c0d9db788d076f4bdb508d3d567e6c868be75dce    4693	src/inspector.js
+100644 blob 6fc00505c886262927884ce341c550f214d872f1   41219	src/legacy-main.js
+100644 blob 0ca9a9f761497d386736b24ae6d40245c379afeb      34	src/main.js
+100644 blob f6a1ed508a65795b4dd42efbc34edc1617abcdca     881	src/stl-hardware.js
+100644 blob a6c1538cf4a1bdb03fcb1f783da8f65fa7504c6d    4512	src/style.css
+100644 blob df0667fd39678043e79619c2cc6be450d8639a0f    4723	src/wiring.js
+100644 blob b7b6f6facb62c2c348032ddf6a4d8f1a6b02065f     616	vite.config.js
