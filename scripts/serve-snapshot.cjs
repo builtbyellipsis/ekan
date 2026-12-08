@@ -18,4 +18,6 @@ http.createServer((req,res)=>{
   if(range){const start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):stat.size-1,stat.size-1);if(start>end){res.writeHead(416,{'Content-Range':`bytes */${stat.size}`});return res.end()};res.writeHead(206,{...headers,'Content-Range':`bytes ${start}-${end}/${stat.size}`,'Content-Length':end-start+1});if(req.method==='HEAD')res.end();else fs.createReadStream(file,{start,end}).pipe(res)}
   else{res.writeHead(200,{...headers,'Content-Length':stat.size});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res)}
  })
-}).listen(Number(process.env.PORT || 5177),'127.0.0.1',()=>console.log('Final package: http://127.0.0.1:5177/'));
+}).listen(Number(process.env.PORT || 5177), '127.0.0.1', function () {
+ console.log('Snapshot: http://127.0.0.1:' + this.address().port + '/');
+});

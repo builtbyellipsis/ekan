@@ -23,9 +23,19 @@ The existing production host is `ellipsis-ekan.vercel.app`, and GitHub reports s
 1. Keep `ekan-final` connected and record the current production deployment URL, dashboard project ID, Git connection, root/build settings, domain assignments and environment configuration. Keep credentials and environment values out of tickets and docs.
 2. Review the draft PR, its checks and this inventory. Merge with **Create a merge commit** only after owner approval. Verify both original heads remain ancestors of canonical `main`.
 3. Before changing the production Git connection, validate a preview in the existing project. From the merged checkout, enter `apps/website/deployment`, link Vercel CLI to the existing `ellipsis-ekan` project, and create a preview with `vercel deploy` without the production flag. A local CLI preview is subject to the current project's settings. Review the resulting deployment's project, URLs and output before continuing.
-4. After explicit owner approval, open **Vercel → ellipsis-ekan → Settings → Git**. Connect `hasmorbyu/ekan` in place of `hasmorbyu/ekan-final` and set the production branch to `main`. In **Settings → Build and Deployment**, set **Root Directory** to `apps/website/deployment` and **Framework Preset** to **Other**. Leave build and install commands empty and set output to `.`. Keep the project, domains and environment settings.
+4. After explicit owner approval, open **Vercel → ellipsis-ekan → Settings → Git**. Connect `hasmorbyu/ekan` in place of `hasmorbyu/ekan-final`. In **Settings → Environments → Production → Branch Tracking**, confirm `main`. In **Settings → Build and Deployment**, set **Root Directory** to `apps/website/deployment` and **Framework Preset** to **Other**. Leave build and install commands empty and set output to `.`. Keep the project, domains and environment settings.
 5. Confirm the deployment represents the merged canonical commit. If reconnecting did not deploy it, use the existing project's Deployments UI to deploy canonical `main`. Verify production Home and direct `/problem`, refresh, film, fonts, team, pricing, 3D, mobile layout, asset hashes, and response headers.
 6. If acceptance fails, restore the prior production deployment in the existing project and reconnect the previous repository and recorded settings. Keep both repositories and backups available through the rollback window. The owner may retire `ekan-final` once the site, ancestry and durable backups have been verified.
+
+## Evidence
+
+- Original and relocated viewer builds produced byte-identical JS and CSS. The viewer browser test passed before and after relocation with 65 assemblies and no console errors or failed requests.
+- The original and relocated electrical checks passed all 15 checks. An isolated generation run passed IMU STEP conversion, netlist generation, Blender 5.0.1 assembly and geometry export, Meshopt compression and validation, retaining the 43 blocked routes and one collision candidate.
+- The [screenshot comparison](screenshot-comparison.json) records nine pixel-identical pairs across desktop and mobile. The film pairs use the SHA-256-verified production MP4 replayed during browser capture to control for intermittent live video downloads. The actual live film download succeeded on retry and matched the snapshot.
+- The checkout's Vite builds retain the original chunk size warning. The hardware checks retain the pre-existing unresolved assumptions. Initial parity runs exposed browser-test timing sensitivity with paused-media network-idle and mobile software WebGL. The harness now avoids the network-idle wait and explicitly scrolls controls into view.
+- Raw screenshots and request records are in the external backup's `baseline/` directory and the migration checkout's `.artifacts/`. CI uploads its own browser evidence.
+
+See [Vercel Git settings](https://vercel.com/docs/project-configuration/git-settings), [production branch tracking](https://vercel.com/docs/git#production-branch) and [build settings](https://vercel.com/docs/builds/configure-a-build).
 
 ## Team migration
 

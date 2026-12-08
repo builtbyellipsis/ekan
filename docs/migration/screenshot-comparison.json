@@ -1,0 +1,74 @@
+{
+  "1440-exploded.png": {
+    "size": [
+      1440,
+      960
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "1440-home.png": {
+    "size": [
+      1440,
+      960
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "1440-team.png": {
+    "size": [
+      1440,
+      960
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "390-exploded.png": {
+    "size": [
+      390,
+      844
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "390-home.png": {
+    "size": [
+      390,
+      844
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "controlled-1440-film.png": {
+    "size": [
+      1440,
+      960
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "controlled-1440-problem.png": {
+    "size": [
+      1440,
+      960
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "controlled-390-film.png": {
+    "size": [
+      390,
+      844
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  },
+  "controlled-390-problem.png": {
+    "size": [
+      390,
+      844
+    ],
+    "mean_absolute_channel_difference": 0.0,
+    "pixel_identical": true
+  }
+}
