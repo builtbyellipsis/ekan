@@ -28,7 +28,7 @@
   ],
   "sourceSha256": {
     "hardware/electronics/bom/components.json": "dbb645c302f8f6cb1db49115a531b4cbe3406ce3c49e6b3564a29b2bc4a00b2e",
-    "hardware/cad/cad-inventory.json": "38bc6dcc7b0ecbe3ed4938e827556accfc7477114b2ed5140b0463552789655a",
+    "hardware/cad/cad-inventory.json": "7b9966fd0d5b2663d771941737f3716870db2c2d00eb9b4cf2a85f78a1767f2f",
     "hardware/cad/exports/EKAN.glb": "e045df373ef04805a1afa1843586543b23f6b13b836a452f54d69de17f4391af",
     "scripts/engineering/design-netlist.py": "55a8a19c0914b99527639a6e2a32f56cb52466af4e88227829c619b406e57aec",
     "scripts/engineering/build-engineering.py": "5ee967ced54c26c05574171e4acb40456534661ced1af9af39b4db21f8ec8f83",
@@ -39,12 +39,12 @@
     "hardware/cad/components/line-laser.step": "40f887d02982d16c3646608e182bffb67f006ad32d2d5ef5346a34bfc8706de4",
     "hardware/cad/components/power-bank.step": "a8eaf75a1557e80e640818a6e827ccbf3a1182058f46becd0b1971c723720d68",
     "hardware/cad/components/active-buzzer.step": "78ec0ea20e701d5b59380dca7068b003041100bb7db20c65a25d150e1fd033ed",
-    "hardware/cad/tessellation/buzzer.json.gz": "a77456e64aabbd85e983a4c7c5c311545b000f41851dfb8e65de537091a5c908",
-    "hardware/cad/tessellation/c3.json.gz": "243e9b9ea214f39ff74a89c8e700d3a087d03978e9098e7e0afecedbed76d0d4",
-    "hardware/cad/tessellation/imu.json.gz": "346adcdd13b0ab382a220f936880994656b38d43eff4f49a4bbec1208c04d783",
-    "hardware/cad/tessellation/laser.json.gz": "f048b856a53868f5f1c433fdaa41d895860da7870c2f7cf3fbdba92eb59fcd3f",
-    "hardware/cad/tessellation/motor.json.gz": "6cf50541de4e5b92302c02f93f9c941ccdf4afa91960f3ec698f7ffd9f10a412",
-    "hardware/cad/tessellation/power.json.gz": "e3af15e76f0459a829cc4386e065419714e2679b61f663f965a5029406af89d3"
+    "hardware/cad/tessellation/buzzer.json.gz": "aa3cd73c98a35f153494488f57d4d17b66a957b8a7049cd694f19244a46f68a4",
+    "hardware/cad/tessellation/c3.json.gz": "7607759f93f737e29027c3fa7640b67ee32975d452f2a46bebe6de78c1e2efe0",
+    "hardware/cad/tessellation/imu.json.gz": "1520f3d80d7bc4183a9427b6a86a1bf7da188dea50d1398ed04868896dfb8e36",
+    "hardware/cad/tessellation/laser.json.gz": "3c3305d84776259440c0e0e6c0d4f3ca45a1970dd8a9e03b867b5dbea1cfeb22",
+    "hardware/cad/tessellation/motor.json.gz": "b27269b983ff1cc2774e36d776d6c48a4c54d4387c3f9159746c75e64cb3f860",
+    "hardware/cad/tessellation/power.json.gz": "2b4bf5a5c2d55131dfb2a54f1c976ff3e04bb14957a811fb47e17542e9aaac88"
   },
   "outputSha256": {
     "netlist.json": "f80f5c4b9f259a3d73fdc53d5f184575c0ec7bc28f07e3295669a107e6497c87",
