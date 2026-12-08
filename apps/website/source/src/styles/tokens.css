@@ -1,0 +1,43 @@
+:root {
+  /* Dark Studio Grounds */
+  --obsidian: #0b0e11;
+  --slate-navy: #12171d;
+  --glass-surface: rgba(18, 23, 29, 0.74);
+  --glass-surface-hover: rgba(24, 31, 39, 0.88);
+  --hairline-dark: rgba(243, 239, 231, 0.13);
+  --hairline-dark-strong: rgba(243, 239, 231, 0.28);
+
+  /* Daylight Engineering Sheet (Mineral Alabaster) */
+  --alabaster: #ebeef1;
+  --alabaster-card: #ffffff;
+  --alabaster-soft: #f6f8fa;
+  --alabaster-ink: #11161c;
+  --alabaster-muted: rgba(17, 22, 28, 0.68);
+  --alabaster-line: rgba(17, 22, 28, 0.13);
+
+  /* Warm Paper Type on Dark */
+  --paper: #f3efe7;
+  --paper-soft: rgba(243, 239, 231, 0.78);
+  --paper-mute: rgba(243, 239, 231, 0.56);
+
+  /* Palette Accents */
+  --champagne: #e2b478;
+  --champagne-soft: rgba(226, 180, 120, 0.16);
+  --ice-teal: #5eead4;
+  --ice-teal-soft: rgba(94, 234, 212, 0.14);
+  --teal-deep: #0f766e;
+  --amber-deep: #b45309;
+
+  /* Wiring Semantic Colors */
+  --wire-power: #e2b478;
+  --wire-data: #5eead4;
+  --wire-cue: #f07b4b;
+
+  /* Typography Roles */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
