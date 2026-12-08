@@ -1,11 +1,16 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { Color, SRGBColorSpace, Vector3 } from 'three';
 import occtImport from 'occt-import-js';
-import { hardwareAssets } from '../src/hardware-assets.js';
+const inventory = JSON.parse(await readFile(new URL('../../hardware/cad/cad-inventory.json', import.meta.url), 'utf8'));
+const assetKeys = ['c3', 'imu', 'laser', 'motor'];
+const hardwareAssets = assetKeys.map(key => {
+  const { source } = inventory[key];
+  return { source, file: 'stl/' + source.replace(/\.step$/i, '.stl') };
+});
 
-const directory = new URL('../../../hardware/cad/components/', import.meta.url);
+const directory = new URL('../../hardware/cad/components/', import.meta.url);
 const occt = await occtImport({
-  wasmBinary: await readFile(new URL('../node_modules/occt-import-js/dist/occt-import-js.wasm', import.meta.url))
+  wasmBinary: await readFile(new URL('./node_modules/occt-import-js/dist/occt-import-js.wasm', import.meta.url))
 });
 
 for (const { source, file } of Object.values(hardwareAssets)) {
@@ -55,6 +60,6 @@ for (const { source, file } of Object.values(hardwareAssets)) {
     }
   }
 
-  await writeFile(new URL(file, new URL('../../../hardware/cad/exports/', import.meta.url)), stl);
+  await writeFile(new URL(file, new URL('../../hardware/cad/exports/', import.meta.url)), stl);
   console.log(`${source} → ${file} (${triangles} triangles)`);
 }

@@ -2,19 +2,19 @@
   "name": "ekan",
   "private": true,
   "scripts": {
-    "setup": "npm --prefix apps/engineering-viewer ci && npm --prefix apps/website/source ci",
-    "viewer:dev": "npm --prefix apps/engineering-viewer run dev --",
-    "viewer:build": "npm --prefix apps/engineering-viewer run build",
-    "viewer:browser": "npm --prefix apps/engineering-viewer run test:browser",
-    "website:dev": "npm --prefix apps/website/source run dev --",
-    "website:build": "npm --prefix apps/website/source run build",
-    "website:serve": "node scripts/serve-snapshot.cjs",
-    "cad:prepare": "npm --prefix apps/engineering-viewer run cad:prepare --",
-    "engineering:netlist": "npm --prefix apps/engineering-viewer run engineering:netlist",
-    "engineering:build": "npm --prefix apps/engineering-viewer run engineering:build",
+    "setup:web": "npm --prefix apps/website/source ci",
+    "dev:web": "npm --prefix apps/website/source run dev --",
+    "build:web": "npm --prefix apps/website/source run build",
+    "test:web": "node tests/browser/development.cjs",
+    "test:production": "node tests/browser/website.cjs",
+    "setup:engineering": "npm --prefix scripts/engineering ci",
+    "engineering:prepare": "node scripts/engineering/prepare-cad.mjs",
+    "engineering:stl": "node scripts/engineering/export-hardware-stl.mjs",
+    "engineering:generate": "python3 scripts/engineering/design-netlist.py && blender --background --factory-startup --python-exit-code 1 --python scripts/engineering/build-engineering.py && node scripts/engineering/compress-engineering.mjs && node tests/engineering/validate-engineering.mjs --write",
     "engineering:validate": "node tests/engineering/validate-engineering.mjs",
-    "engineering:check-copies": "node scripts/stage-assets.mjs check",
+    "snapshot:serve": "node scripts/serve-snapshot.cjs",
     "snapshot:verify": "node scripts/verify-snapshot.mjs",
-    "website:browser": "node tests/browser/website.cjs"
+    "assets:check": "node scripts/maintenance/check-assets.mjs",
+    "check": "npm run engineering:validate && npm run snapshot:verify && npm run assets:check"
   }
 }

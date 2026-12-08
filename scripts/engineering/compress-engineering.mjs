@@ -5,7 +5,7 @@ import { quantize, reorder } from '@gltf-transform/functions';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { MeshoptEncoder } from 'meshoptimizer/encoder';
 
-const path = process.argv[2] ?? new URL('../../../packages/engineering-data/EKAN-engineering.glb', import.meta.url).pathname;
+const path = process.argv[2] ?? new URL('../../packages/engineering-data/ekan-assembly.glb', import.meta.url).pathname;
 const temporaryPath = path + '.tmp.glb';
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
 const io = new NodeIO()

@@ -1,4 +1,4 @@
-const {chromium}=require('node:module').createRequire(require('node:path').resolve(__dirname, '../../apps/engineering-viewer/package.json'))('@playwright/test');
+const {chromium}=require('node:module').createRequire(require('node:path').resolve(__dirname, '../../apps/website/source/package.json'))('@playwright/test');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const assert=require('node:assert/strict');
