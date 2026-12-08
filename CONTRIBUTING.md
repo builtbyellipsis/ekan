@@ -1,9 +1,11 @@
-# Contributing to EKAN
+# Contributing
 
-Start from the current `origin/main` and create a branch named `feat/<topic>`, `fix/<topic>`, `docs/<topic>` or `refactor/<topic>`. Open a pull request with the relevant checks and use Conventional Commit subjects such as `fix(viewer): restore circuit selection`.
+Branch from `main` on a focused `feat/*`, `fix/*`, or `refactor/*` branch. Open a pull request with the work completed, validation evidence, and any unresolved assumptions. Coordinate before changing shared component IDs or BLE interfaces. Preserve team branches and shared Git history.
 
-Use `npm run setup` and the commands in the root README. Include engineering validation results for data changes, browser evidence for interaction changes and snapshot checks for deployment changes. Record limitations in the engineering report, especially changes that affect fit, routing, regulation or assumed pin identity.
+Use the [development guide](docs/DEVELOPMENT.md) for setup and checks. Update authoritative engineering sources before generating the committed data. For site changes, exercise the affected route on desktop and mobile. Review the [deployment guide](docs/DEPLOYMENT.md) before changing release configuration, and get owner approval for production releases.
 
-Recommend branch protection requiring one reviewer, passing applicable checks and resolved conversations. Keep force pushes and main deletion blocked. Keep merge commits enabled and use a merge commit for the consolidation PR so both ancestries remain reachable.
+## GitHub presentation
 
-For existing team branches, commit or separately back up local edits, fetch origin, then run `git merge origin/main` from the feature branch after consolidation. Resolve old path conflicts using the migration map, rerun applicable checks and push the feature branch. For a branch living in the old deployment repository, first add the canonical repository as a remote and fetch its main. Coordinate any cutover or production asset release with the owner.
+The proposed repository description is “An affordable, smartphone-powered assistive mobility prototype for Parkinson’s, combining personalized cueing, wearable motion sensing and intelligent gait assistance.” Set the website to [the public site](https://ellipsis-ekan.vercel.app/) and upload the [1280 × 640 social preview](media/product/github-social-preview.png) when the owner approves the metadata.
+
+Suggested topics are `assistive-technology`, `parkinsons`, `embedded-systems`, `esp32`, `android`, `ble`, `gait-analysis`, `healthtech`, `iot`, `threejs`, `cad`, and `wearable-technology`.

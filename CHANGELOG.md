@@ -2,6 +2,7 @@
 
 ## Unreleased
 
-- Preserve both original Git histories in the canonical EKAN repository.
-- Keep the production snapshot byte-identical and recover the editable website separately.
-- Relocate the viewer, hardware and engineering data. Add reproducibility commands and validation workflows.
+- Consolidated engineering exploration into the development website.
+- Regenerated the virtual cane and footstrap around Android and two ESP32-C3 controllers.
+- Added current CAD media, engineering checks, asset checks, and browser coverage.
+- Reproduced a source-built production candidate and documented the release and rollback sequence.
