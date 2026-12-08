@@ -44,6 +44,14 @@ async function main() {
       assert(await circuit.getByText('Handset and mount selection are deferred.', { exact: false }).isVisible());
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       await circuit.screenshot({ path: path.join(artifacts, width + '-circuits.png') });
+      await page.locator('.more-controls summary').click();
+      await page.getByLabel('Feature', { exact: true }).selectOption({ label: 'Personalized cueing' });
+      await page.waitForFunction(() => document.querySelector('.cane-canvas')?.dataset.mode === 'cane');
+      assert.equal(await page.locator('#component').inputValue(), '');
+      await page.getByRole('switch', { name: 'Show wiring' }).click();
+      assert(await page.getByText('Mapped routes only. Wiring hides while exploded.').isVisible());
+      await page.getByRole('button', { name: 'Reset view' }).click();
+      await page.waitForFunction(() => document.querySelector('.cane-canvas')?.dataset.explode === '0.00');
 
       await page.goto(base + '/problem');
       await page.waitForFunction(() => document.querySelector('video')?.currentTime > .2);

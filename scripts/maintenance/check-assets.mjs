@@ -37,7 +37,7 @@ for (const name of tracked.filter(name => !name.startsWith(snapshot) && !name.st
   if (name.endsWith('.md')) {
     for (const [, target] of content.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^(?:https?:|mailto:|#)/.test(target)) continue;
-      const local = path.posix.normalize(path.posix.join(path.posix.dirname(name), decodeURIComponent(target.split('#')[0])));
+      const local = path.posix.normalize(path.posix.join(path.posix.dirname(name), decodeURIComponent(target.split('#')[0]))).replace(/\/$/, '');
       if (files.has(local)) references.add(local);
       else if (!tracked.some(file => file.startsWith(local + '/'))) missing.push(name + ' → ' + target);
     }
