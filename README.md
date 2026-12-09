@@ -6,7 +6,7 @@ Assistive mobility for Parkinson’s, by Team Ellipsis.
 
 [Visit the website](https://ellipsis-ekan.vercel.app/) · [Watch The Doorway](https://ellipsis-ekan.vercel.app/problem)
 
-![EKAN cane rendered from the current virtual assembly](media/product/hero.webp)
+![EKAN cane on the live website homepage](media/product/website-cane.webp)
 
 EKAN explores how an assistive cane, a foot-worn motion sensor, and a reused Android phone could support people living with Parkinson’s. The project is at the virtual engineering stage. Its sensing, cueing, and alerts are proposed capabilities.
 
@@ -33,9 +33,9 @@ The phone interprets context and motion, the cane delivers cues and handles butt
 
 ## Inside EKAN
 
-![Animated exploded view of the current EKAN cane](media/product/exploded-view.gif)
+![Animated exploded view from the live Inside Ekan viewer](media/product/website-exploded.gif)
 
-The cane and footstrap each use an ESP32-C3 SuperMini. The footstrap adds an MPU6050, and the cane carries a line laser, buzzer, and vibration motor. The **₹1,040 electronics target** assumes a reused phone and power bank and excludes mechanical and integration costs. [Component inventory](hardware/electronics/bom/components.json) · [Cane circuit preview](media/product/cane-electronics.webp) · [Footstrap render](media/product/footstrap.webp)
+The cane and footstrap each use an ESP32-C3 SuperMini. The footstrap adds an MPU6050, and the cane carries a line laser, buzzer, and vibration motor. [Component inventory](hardware/electronics/bom/components.json) · [Cane circuit preview](media/product/cane-electronics.webp) · [Footstrap render](media/product/footstrap.webp)
 
 ## Building towards a physical prototype
 
@@ -62,7 +62,3 @@ npm run dev:web
 | Chirag Bhatia | CAD and interactive prototype |
 | Areen Chauhan | Electronics and systems design |
 | Subham Roy | Sensing and software design |
-
-## Limitations
-
-EKAN is an experimental design and lacks clinical validation. Handset selection and mounting, component ratings, pin assignments, physical fit, and bench verification remain open.
